@@ -20,9 +20,12 @@ story
   -> Grok character sheets
   -> Grok referenced stills
   -> subtitles.ass
-  -> xAI OAuth vision audit
-  -> HyperFrames still-image timeline
   -> xAI OAuth voice
+  -> optional BGM
+  -> xAI OAuth vision audit
+  -> HyperFrames still-image timeline project
+  -> HyperFrames Studio HITL preview
+  -> HyperFrames still-image timeline render
   -> FFmpeg mux/finalize
   -> ffprobe + preview extraction
 ```
@@ -60,6 +63,14 @@ Hard rules:
 - Keep outputs under `outputs/<slug>/`.
 - Use meaningful final filenames, for example
   `<story-slug>-grok-ref-xai-voice-v1.mp4`.
+- Use HyperFrames Studio as the human pre-render preview surface when HITL
+  review is requested. The generated `hyperframes/index.html` is the draft that
+  Studio previews; the final MP4 should be rendered only after the draft passes
+  story, visual, subtitle, and timing review.
+- Treat human review notes as first-class revision input. Write them to the
+  output directory, regenerate only the rejected scenes, rerun xAI vision audit,
+  rebuild the HyperFrames preview, and keep original stills until revised stills
+  pass review.
 
 ## Subtitle Rules
 
@@ -76,6 +87,8 @@ Hard rules:
 - If the source video has audio, keep it as low-volume bed audio and overlay
   the dubbed voice.
 - In HITL review, the `字幕：` field is the main final human-edit entry point.
+- Use short visual fades and a final hold/fade-out when the ending otherwise
+  feels abrupt.
 
 ## Static Workflow
 
@@ -85,10 +98,11 @@ Hard rules:
 3. Generate scene stills with Grok image editing. Pass the relevant character
    sheet(s), and at most one style reference, because xAI image editing supports
    up to 3 source images.
-4. Build a HyperFrames still-image timeline from those generated stills with
-   `scripts/build_still_timeline.js`.
-5. Put narration/dialogue text in a UTF-8 text file. Do not explain the joke;
+4. Put narration/dialogue text in a UTF-8 text file. Do not explain the joke;
    leave timing around the punchline.
+5. Generate narration/dialogue audio with `shand xai voice probe`. If BGM is
+   used, prepare it before HyperFrames Studio review so the draft can be
+   reviewed with the intended sound bed.
 6. Write `subtitles.ass` with short visible subtitle lines. Keep subtitles to
    the played timing and do not add joke explanations.
 7. Audit stills with `shand xai image audit-story`. The audit must use an xAI
@@ -96,18 +110,56 @@ Hard rules:
    spatial relationships, unwanted text/speech bubbles, and whether phone-call
    scenes are cross-cut instead of showing separated callers physically
    together. It must also check animal anatomy and reject extra limbs/hands.
-8. Run `scripts/render_static_voice_video.sh` to create xAI voice and mux
-   audio. `build_still_timeline.js` automatically overlays
+   For story scenes, it must also check background plausibility: stable
+   geography, consistent lighting, reasonable crowd density, natural camera
+   angle changes, and no sudden style/location drift.
+8. Build a HyperFrames still-image timeline project from those generated stills
+   with `scripts/build_still_timeline.js`. The script copies stills into
+   `hyperframes/assets/stills/` and preview audio into
+   `hyperframes/assets/audio/` so Studio, snapshot, and render can load assets
+   from inside the project directory.
+9. For HITL review, open the generated HyperFrames project in Studio before
+   rendering:
+
+   ```bash
+   cd outputs/<slug>/hyperframes
+   npx --yes hyperframes@0.6.55 lint
+   npx --yes hyperframes@0.6.55 compositions
+   npx --yes hyperframes@0.6.55 preview --no-open --port 3012
+   npx --yes hyperframes@0.6.55 inspect --json > ../hyperframes_inspect.json
+   npx --yes hyperframes@0.6.55 snapshot --describe false
+   ```
+
+   Studio is the timeline, subtitle, and visual timing review surface. It does
+   not replace the xAI vision audit or final ffprobe validation.
+10. Run `scripts/render_static_voice_video.sh` to mux audio.
+   `build_still_timeline.js` automatically overlays
    `outputs/<slug>/subtitles.ass` into the HyperFrames timeline when that file
    exists.
-9. Verify the final MP4 has:
+11. Verify the final MP4 has:
    - H.264 video
    - yuv420p
    - intended dimensions, usually 720x1280
    - stable 24 fps
    - AAC audio
    - duration long enough for the xAI voice track
-10. Inspect `preview_frame.jpg`.
+12. Inspect `preview_frame.jpg`.
+
+## HITL Audit Policy
+
+The pre-render HITL gate is:
+
+1. Human reviews story beat order, stills, subtitles, and timing in
+   HyperFrames Studio.
+2. xAI OAuth vision audit checks story fit, visual consistency, spatial
+   relationships, text leakage, and anatomy.
+3. `hyperframes inspect --json` checks layout and overflow issues.
+4. Final `ffprobe` validation checks the produced MP4.
+
+When the human reviewer rejects a scene, record the rejection as structured
+review notes under `outputs/<slug>/`, regenerate only the affected stills with
+the same character and style references, and keep both the original and revised
+files until the revised draft passes Studio review.
 
 ## I2V Upgrade Workflow
 
@@ -132,6 +184,10 @@ Generate a HyperFrames timeline from Grok stills:
 
 ```bash
 .agents/skills/xai-static-voice-video/scripts/build_still_timeline.js \
+  --audio outputs/my-video/narration_xai_eve.mp3 \
+  --audio outputs/my-video/music/jamendo_bgm.mp3:0.18 \
+  --fade 0.25 \
+  --final-fade 1.5 \
   outputs/my-video \
   outputs/my-video/stills/scene_001.png:4 \
   outputs/my-video/stills/scene_002.png:4 \

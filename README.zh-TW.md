@@ -264,6 +264,19 @@ xAI-native 預期產物包含 `xai_manifest.json`、`xai_run_metadata.json`、`s
 
 `xai validate` 比 `xai inspect --strict` 更嚴格：它還會執行 FFmpeg/ffprobe 驗證，並要求每個 shot 都有真實生產生成留下的 xAI request/status metadata。兩個指令都可以檢查單一 xAI-native 輸出目錄，或包含 `episode_###` 的 batch root。
 
+需要 human-in-the-loop 審核時，把生成好的 HyperFrames project 視為 pre-render 草稿。在 final packaging 前，用 HyperFrames Studio 檢查 shot 順序、構圖、字幕位置、時間軸、overlays 與視覺連續性：
+
+```bash
+cd "$OUT/hyperframes"
+npx --yes hyperframes@0.6.55 lint
+npx --yes hyperframes@0.6.55 compositions
+npx --yes hyperframes@0.6.55 preview --no-open --port 3012
+npx --yes hyperframes@0.6.55 inspect --json > ../hyperframes_inspect.json
+npx --yes hyperframes@0.6.55 snapshot --describe false
+```
+
+目前的靜態故事 HITL smoke case 是 `outputs/jesus-five-loaves-two-fish-v2`。它已包含 Grok stills、xAI voice、字幕、Jamendo BGM、contact-sheet QA 圖、`audit_xai.json` 與 `hyperframes/` project，可以用來演練審核流程，不需要重新花模型呼叫。
+
 可用 no-network smoke 驗證 dry-run 生成路徑與 strict inspect 契約：
 
 ```bash

@@ -262,6 +262,19 @@ Expected xAI-native artifacts include `xai_manifest.json`, `xai_run_metadata.jso
 
 `xai validate` is stricter than `xai inspect --strict`: it also runs FFmpeg/ffprobe validation and requires every shot to have persisted xAI request/status metadata from a real production generation. Both commands can inspect or validate either a single xAI-native output directory or a batch root containing `episode_###` directories.
 
+For human-in-the-loop review, treat the generated HyperFrames project as the pre-render draft. Open it in HyperFrames Studio before final packaging when reviewing shot order, framing, subtitle placement, timing, overlays, and visual continuity:
+
+```bash
+cd "$OUT/hyperframes"
+npx --yes hyperframes@0.6.55 lint
+npx --yes hyperframes@0.6.55 compositions
+npx --yes hyperframes@0.6.55 preview --no-open --port 3012
+npx --yes hyperframes@0.6.55 inspect --json > ../hyperframes_inspect.json
+npx --yes hyperframes@0.6.55 snapshot --describe false
+```
+
+The current static-story HITL smoke case is `outputs/jesus-five-loaves-two-fish-v2`. It contains the Grok stills, xAI voice, subtitles, Jamendo BGM, contact-sheet QA images, `audit_xai.json`, and `hyperframes/` project needed to rehearse the review flow without spending new model calls.
+
 Run the no-network smoke to verify the dry-run generation path and strict inspect contract:
 
 ```bash

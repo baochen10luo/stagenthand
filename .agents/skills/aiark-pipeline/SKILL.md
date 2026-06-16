@@ -17,7 +17,9 @@ The default xAI OAuth route is the xAI-native pipeline:
 story input
   -> xAI OAuth LLM shot plan
   -> xAI OAuth video shots
-  -> HyperFrames timeline
+  -> HyperFrames timeline project
+  -> optional HyperFrames Studio HITL preview
+  -> HyperFrames timeline render
   -> FFmpeg finalization
   -> ffprobe validation
   -> preview_frame.jpg
@@ -34,6 +36,28 @@ For this path:
 - Do not call local models in xAI OAuth tests unless explicitly requested.
 - `remotion_props.json` is not the source of truth for xAI-native output;
   `xai_manifest.json` is.
+
+## HyperFrames HITL Preview
+
+Treat the generated `hyperframes/` project as the pre-render draft for human
+review. Before final MP4 packaging, operators can open the draft in
+HyperFrames Studio:
+
+```bash
+cd <output-dir>/hyperframes
+npx --yes hyperframes@0.6.55 lint
+npx --yes hyperframes@0.6.55 compositions
+npx --yes hyperframes@0.6.55 preview --no-open --port 3012
+```
+
+Use Studio to review shot order, framing, timing, subtitles, overlays, and
+transitions before committing to the MP4 render. For machine-readable layout
+checks and review frames, use:
+
+```bash
+npx --yes hyperframes@0.6.55 inspect --json > ../hyperframes_inspect.json
+npx --yes hyperframes@0.6.55 snapshot --describe false
+```
 
 ## Static Visual Tests
 

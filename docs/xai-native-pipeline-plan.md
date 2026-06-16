@@ -26,6 +26,8 @@ story input
   -> xAI OAuth LLM writes xai_manifest.json
   -> xAI OAuth video writes shots/shot_NNN.mp4
   -> FFmpeg normalizes raw shots into normalized/shot_NNN.mp4
+  -> HyperFrames writes a previewable timeline project
+  -> optional HyperFrames Studio HITL preview
   -> HyperFrames renders normalized shots into timeline_hyperframes.mp4
   -> FFmpeg finalizes timeline_hyperframes.mp4 into output_xai.mp4
   -> ffprobe validates output_xai.mp4 and writes render_metadata.json
@@ -44,6 +46,30 @@ Current verified status, 2026-06-12:
 - The FFmpeg muxer failure caused by staged media paths ending in `.tmp` has
   been fixed by preserving media extensions on staged outputs, such as
   `.tmp.mp4` and `.tmp.jpg`.
+
+## HyperFrames Studio HITL Preview
+
+The generated `hyperframes/` project is the pre-render draft. Use it as the
+human review surface before the final render package is accepted:
+
+```bash
+cd <output-dir>/hyperframes
+npx --yes hyperframes@0.6.55 lint
+npx --yes hyperframes@0.6.55 compositions
+npx --yes hyperframes@0.6.55 preview --no-open --port 3012
+npx --yes hyperframes@0.6.55 inspect --json > ../hyperframes_inspect.json
+npx --yes hyperframes@0.6.55 snapshot --describe false
+```
+
+Studio review covers shot order, framing, subtitle placement, timing, overlays,
+transitions, and visual continuity. xAI vision audit and ffprobe validation
+remain separate checks after the draft is reviewed.
+
+The current static-story review fixture is
+`outputs/jesus-five-loaves-two-fish-v2`. Use it to rehearse the HITL review
+flow with Grok stills, xAI voice, subtitles, Jamendo BGM, `audit_xai.json`,
+contact-sheet QA images, and a ready HyperFrames project without spending new
+model calls.
 
 ## Planning Update: xAI + HyperFrames/FFmpeg
 
