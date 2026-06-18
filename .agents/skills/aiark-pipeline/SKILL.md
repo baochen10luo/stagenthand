@@ -59,6 +59,14 @@ npx --yes hyperframes@0.6.55 inspect --json > ../hyperframes_inspect.json
 npx --yes hyperframes@0.6.55 snapshot --describe false
 ```
 
+For voiced still-image drafts, Studio review must verify the actual audio mix:
+voice, subtitles, BGM, image order, and scene timing should already be present
+in the HyperFrames project. Do not defer BGM or subtitle alignment to final
+FFmpeg packaging.
+
+Do not render the final MP4 before HyperFrames Studio preview is approved. Use
+lint, compositions, inspect, and snapshot for pre-approval QA.
+
 ## Static Visual Tests
 
 When testing story timing with still images before I2V/video generation:

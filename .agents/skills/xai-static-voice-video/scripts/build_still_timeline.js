@@ -4,7 +4,7 @@ const path = require("path");
 const crypto = require("crypto");
 
 function usage() {
-  console.error("usage: build_still_timeline.js [--audio <file[:volume]>] [--fade <seconds>] [--final-fade <seconds>] <output-dir> <image:seconds> [<image:seconds> ...]");
+  console.error("usage: build_still_timeline.js [--audio <file[:volume]>] [--fade <seconds>] [--final-fade <seconds>] [--motion-plan <motion_plan.tsv>] [--motion-amplitude <0..0.35>] [--motion-duration-cap <seconds>] <output-dir> <image:seconds> [<image:seconds> ...]");
   process.exit(64);
 }
 
@@ -13,6 +13,9 @@ const audioInputs = [];
 const positional = [];
 let fadeSeconds = 0;
 let finalFadeSeconds = 0;
+let motionPlanFile = "";
+let motionAmplitude = 0.025;
+let motionDurationCap = 0;
 for (let i = 0; i < args.length; i += 1) {
   const arg = args[i];
   if (arg === "--audio") {
@@ -35,6 +38,15 @@ for (let i = 0; i < args.length; i += 1) {
   } else if (arg === "--final-fade") {
     finalFadeSeconds = Number(args[++i]);
     if (!Number.isFinite(finalFadeSeconds) || finalFadeSeconds < 0) usage();
+  } else if (arg === "--motion-plan") {
+    motionPlanFile = args[++i] || "";
+    if (!motionPlanFile) usage();
+  } else if (arg === "--motion-amplitude") {
+    motionAmplitude = Number(args[++i]);
+    if (!Number.isFinite(motionAmplitude) || motionAmplitude < 0 || motionAmplitude > 0.35) usage();
+  } else if (arg === "--motion-duration-cap") {
+    motionDurationCap = Number(args[++i]);
+    if (!Number.isFinite(motionDurationCap) || motionDurationCap < 0) usage();
   } else if (arg === "--help" || arg === "-h") {
     usage();
   } else {
@@ -60,6 +72,12 @@ const stillAssetDir = path.join(hfDir, "assets", "stills");
 fs.mkdirSync(stillAssetDir, { recursive: true });
 const audioAssetDir = path.join(hfDir, "assets", "audio");
 if (audioInputs.length > 0) fs.mkdirSync(audioAssetDir, { recursive: true });
+const fontAssetDir = path.join(hfDir, "assets", "fonts");
+const subtitleFontFile = path.join(fontAssetDir, "PingFangTC.ttc");
+const subtitleFontFamily = fs.existsSync(subtitleFontFile) ? "\"ShandSubtitleTC\", sans-serif" : "\"PingFang TC\", sans-serif";
+const subtitleFontFace = fs.existsSync(subtitleFontFile)
+  ? `    @font-face { font-family: "ShandSubtitleTC"; src: url("assets/fonts/PingFangTC.ttc") format("truetype-collection"); font-weight: 400 700; }\n`
+  : "";
 
 function escapeHTML(value) {
   return String(value)
@@ -94,11 +112,63 @@ function readASSSubtitles(file) {
     .filter(Boolean);
 }
 
+function readMotionGroups(file) {
+  if (!file) return [];
+  if (!fs.existsSync(file)) {
+    throw new Error(`motion plan not found: ${file}`);
+  }
+  const lines = fs.readFileSync(file, "utf8").trim().split(/\r?\n/);
+  if (lines.length <= 1) return [];
+  const header = lines[0].split("\t");
+  const imageIdx = header.indexOf("image");
+  const motionIdx = header.indexOf("motion");
+  const durationIdx = header.indexOf("motion_group_duration");
+  if (imageIdx < 0 || motionIdx < 0 || durationIdx < 0) {
+    throw new Error(`motion plan missing required columns: ${file}`);
+  }
+  const rows = lines.slice(1).map((line) => {
+    const parts = line.split("\t");
+    return {
+      image: path.resolve(parts[imageIdx] || ""),
+      motion: parts[motionIdx] || "none",
+      duration: Number(parts[durationIdx] || 0),
+    };
+  }).filter((row) => row.image && row.motion);
+  const groups = [];
+  for (const row of rows) {
+    const prev = groups[groups.length - 1];
+    if (prev && prev.image === row.image && prev.motion === row.motion) {
+      prev.duration = Math.max(prev.duration, row.duration || 0);
+    } else {
+      groups.push({ ...row });
+    }
+  }
+  return groups;
+}
+
+function assignMotionGroups(items, file) {
+  const groups = readMotionGroups(file);
+  let cursor = 0;
+  return items.map((item) => {
+    const image = path.resolve(item.image);
+    while (cursor < groups.length && groups[cursor].image !== image) cursor += 1;
+    if (cursor >= groups.length) return { mode: "none", duration: item.duration };
+    const group = groups[cursor];
+    cursor += 1;
+    const duration = Number.isFinite(group.duration) && group.duration > 0 ? group.duration : item.duration;
+    return {
+      mode: group.motion,
+      duration: motionDurationCap > 0 ? Math.min(duration, motionDurationCap) : duration,
+    };
+  });
+}
+
 function fileHash(file) {
   return crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex").slice(0, 12);
 }
 
 let start = 0;
+const sceneMotions = assignMotionGroups(items, motionPlanFile);
 const scenes = items.map((item, i) => {
   if (!fs.existsSync(item.image)) {
     throw new Error(`still image not found: ${item.image}`);
@@ -109,7 +179,8 @@ const scenes = items.map((item, i) => {
   fs.copyFileSync(item.image, assetPath);
   const rel = path.relative(hfDir, assetPath).split(path.sep).join("/");
   const src = `${rel}?v=${fileHash(assetPath)}`;
-  const html = `    <img id="scene-${i}" class="scene clip" src="${src}" data-start="${start.toFixed(3)}" data-duration="${item.duration.toFixed(3)}" alt="scene ${i + 1}">`;
+  const motion = sceneMotions[i] || { mode: "none", duration: item.duration };
+  const html = `    <img id="scene-${i}" class="scene clip" src="${src}" data-start="${start.toFixed(3)}" data-duration="${item.duration.toFixed(3)}" data-motion="${escapeHTML(motion.mode)}" data-motion-duration="${Number(motion.duration || item.duration).toFixed(3)}" alt="scene ${i + 1}">`;
   start += item.duration;
   return html;
 });
@@ -134,10 +205,20 @@ const html = `<!DOCTYPE html>
   <meta charset="UTF-8">
   <title>xAI Grok Static Timeline</title>
   <style>
-    * { box-sizing: border-box; }
+${subtitleFontFace}    * { box-sizing: border-box; }
     html, body { margin: 0; width: 720px; height: 1280px; overflow: hidden; background: #0f1712; }
     #static-story { position: relative; width: 720px; height: 1280px; overflow: hidden; background: #0f1712; }
-    .scene { position: absolute; inset: 0; width: 720px; height: 1280px; object-fit: cover; opacity: 0; display: none; }
+    .scene {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 1280px;
+      object-fit: cover;
+      opacity: 0;
+      display: none;
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
     .preview-audio { display: none; }
     .fade-overlay { position: absolute; inset: 0; background: #0f1712; display: none; opacity: 0; pointer-events: none; }
     .subtitle {
@@ -151,7 +232,7 @@ const html = `<!DOCTYPE html>
       border-radius: 8px;
       background: rgba(16, 23, 18, 0.64);
       color: white;
-      font-family: "Noto Sans TC", sans-serif;
+      font-family: ${subtitleFontFamily};
       font-size: 48px;
       font-weight: 700;
       line-height: 1.25;
@@ -172,12 +253,20 @@ ${audioTrackInputs.map((input) => `    <audio id="audio-${input.index}" class="p
       var totalDuration = ${start.toFixed(3)};
       var fadeSeconds = ${fadeSeconds.toFixed(3)};
       var finalFadeSeconds = ${finalFadeSeconds.toFixed(3)};
+      var motionAmplitude = ${motionAmplitude.toFixed(5)};
       var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene')).map(function (el) {
-        return { el: el, start: Number(el.dataset.start), duration: Number(el.dataset.duration) };
+        return {
+          el: el,
+          start: Number(el.dataset.start),
+          duration: Number(el.dataset.duration),
+          motion: el.dataset.motion || 'none',
+          motionDuration: Number(el.dataset.motionDuration) || Number(el.dataset.duration)
+        };
       });
       var subtitles = Array.prototype.slice.call(document.querySelectorAll('.subtitle')).map(function (el) {
         return { el: el, start: Number(el.dataset.start), duration: Number(el.dataset.duration) };
       });
+      var subtitleFadeSeconds = 0.120;
       var audios = Array.prototype.slice.call(document.querySelectorAll('.preview-audio')).map(function (el) {
         el.volume = Math.max(0, Math.min(1, Number(el.dataset.volume) || 1));
         return { el: el };
@@ -189,6 +278,40 @@ ${audioTrackInputs.map((input) => `    <audio id="audio-${input.index}" class="p
       function clamp(value, min, max) {
         return Math.max(min, Math.min(max, value));
       }
+      function easeInOutSine(value) {
+        var p = clamp(value, 0, 1);
+        return -(Math.cos(Math.PI * p) - 1) / 2;
+      }
+      function motionTransform(scene, t) {
+        if (!scene.motion || scene.motion === 'none' || motionAmplitude <= 0) {
+          return 'translate3d(0, 0, 0) scale(1)';
+        }
+        var local = clamp(t - scene.start, 0, scene.duration);
+        var progress = easeInOutSine(local / Math.max(0.001, scene.motionDuration));
+        var scale = 1;
+        var tx = 0;
+        var ty = 0;
+        var panX = 720 * motionAmplitude;
+        var panY = 1280 * motionAmplitude;
+        if (scene.motion === 'zoom_in') {
+          scale = 1 + motionAmplitude * progress;
+        } else if (scene.motion === 'zoom_out') {
+          scale = 1 + motionAmplitude * (1 - progress);
+        } else if (scene.motion === 'pan_left') {
+          scale = 1 + motionAmplitude;
+          tx = panX * (0.5 - progress);
+        } else if (scene.motion === 'pan_right') {
+          scale = 1 + motionAmplitude;
+          tx = panX * (progress - 0.5);
+        } else if (scene.motion === 'pan_up') {
+          scale = 1 + motionAmplitude;
+          ty = panY * (0.5 - progress);
+        } else if (scene.motion === 'pan_down') {
+          scale = 1 + motionAmplitude;
+          ty = panY * (progress - 0.5);
+        }
+        return 'translate3d(' + tx.toFixed(3) + 'px, ' + ty.toFixed(3) + 'px, 0) scale(' + scale.toFixed(6) + ')';
+      }
       function visualOpacity(t, start, duration) {
         var local = t - start;
         if (local < 0 || local >= duration) return 0;
@@ -196,6 +319,22 @@ ${audioTrackInputs.map((input) => `    <audio id="audio-${input.index}" class="p
         var fade = Math.min(fadeSeconds, duration / 2);
         var fadeIn = start <= 0 ? 1 : local / fade;
         return Math.min(1, fadeIn, (duration - local) / fade);
+      }
+      function currentSubtitle(t) {
+        var active = null;
+        subtitles.forEach(function (subtitle) {
+          if (t >= subtitle.start && t < subtitle.start + subtitle.duration) {
+            if (!active || subtitle.start >= active.start) active = subtitle;
+          }
+        });
+        return active;
+      }
+      function subtitleOpacity(subtitle, t) {
+        var local = t - subtitle.start;
+        if (local < 0 || local >= subtitle.duration) return 0;
+        var fade = Math.min(subtitleFadeSeconds, subtitle.duration / 3);
+        if (fade <= 0) return 1;
+        return clamp(local / fade, 0, 1);
       }
       function finalFadeFactor(t) {
         if (finalFadeSeconds <= 0) return 1;
@@ -239,11 +378,13 @@ ${audioTrackInputs.map((input) => `    <audio id="audio-${input.index}" class="p
           var active = t >= scene.start && t < scene.start + scene.duration;
           scene.el.style.display = active ? 'block' : 'none';
           scene.el.style.opacity = active ? String(visualOpacity(t, scene.start, scene.duration)) : '0';
+          scene.el.style.transform = active ? motionTransform(scene, t) : 'translate3d(0, 0, 0) scale(1)';
         });
+        var activeSubtitle = currentSubtitle(t);
         subtitles.forEach(function (subtitle) {
-          var active = t >= subtitle.start && t < subtitle.start + subtitle.duration;
+          var active = subtitle === activeSubtitle;
           subtitle.el.style.display = active ? 'block' : 'none';
-          subtitle.el.style.opacity = active ? '1' : '0';
+          subtitle.el.style.opacity = active ? String(subtitleOpacity(subtitle, t)) : '0';
         });
         if (finalFade) {
           var fadeStart = Math.max(0, totalDuration - finalFadeSeconds);
