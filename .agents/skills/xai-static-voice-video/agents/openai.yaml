@@ -1,4 +1,4 @@
 interface:
   display_name: "xAI Static Voice Video"
-  short_description: "Create xAI OAuth voiced static HyperFrames videos."
-  default_prompt: "Create a voiced static HyperFrames video with xAI OAuth voice, FFmpeg finalization, and validation."
+  short_description: "Compatibility wrapper for Shand static videos."
+  default_prompt: "Use $xai-static-voice-video only as a compatibility wrapper; prefer $shand-static-video."

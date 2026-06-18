@@ -1,0 +1,4 @@
+interface:
+  display_name: "Shand I2V Video"
+  short_description: "Upgrade approved stills into I2V videos."
+  default_prompt: "Use $shand-i2v-video to create an I2V version from approved stills."

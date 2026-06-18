@@ -1,0 +1,4 @@
+interface:
+  display_name: "Shand Static Video"
+  short_description: "Create publishable still-image story videos."
+  default_prompt: "Use $shand-static-video to create a voiced still-image story video."

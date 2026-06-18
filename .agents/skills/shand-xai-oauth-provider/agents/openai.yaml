@@ -1,0 +1,4 @@
+interface:
+  display_name: "Shand xAI OAuth Provider"
+  short_description: "Use xAI OAuth as Shand's default provider."
+  default_prompt: "Use $shand-xai-oauth-provider for xAI OAuth model capabilities."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Shand Pipeline"
+  short_description: "Route Shand video work across providers and render modes."
+  default_prompt: "Use $shand-pipeline to choose the correct Shand video workflow."

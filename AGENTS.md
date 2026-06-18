@@ -4,7 +4,7 @@ AI short drama pipeline: Go CLI that defaults to xAI OAuth video generation with
 
 ## Skills
 
-Workflow knowledge lives in `.agents/skills/` (symlinked to `.claude/skills/`). Load `aiark-pipeline` before any pipeline work; load `remotion` before Remotion/video work.
+Workflow knowledge lives in `.agents/skills/` (symlinked to `.claude/skills/`). Load `shand-pipeline` before any pipeline work; load `shand-video-core` with static, I2V, or provider-specific video workflows. `aiark-pipeline` remains only as a compatibility wrapper. Load `remotion` before legacy Remotion/video work.
 
 ## Commands
 

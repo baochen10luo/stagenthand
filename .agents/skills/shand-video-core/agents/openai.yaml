@@ -1,0 +1,4 @@
+interface:
+  display_name: "Shand Video Core"
+  short_description: "Shared media contracts for Shand videos."
+  default_prompt: "Use $shand-video-core to apply shared narration, subtitle, audio, and validation rules."
