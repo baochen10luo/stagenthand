@@ -24,6 +24,7 @@ import (
 	"github.com/baochen10luo/stagenthand/internal/image"
 	"github.com/baochen10luo/stagenthand/internal/llm"
 	"github.com/baochen10luo/stagenthand/internal/pipeline"
+	"github.com/baochen10luo/stagenthand/internal/pipelinedef"
 	"github.com/baochen10luo/stagenthand/internal/remotion"
 	"github.com/baochen10luo/stagenthand/internal/render"
 	"github.com/baochen10luo/stagenthand/internal/series"
@@ -54,6 +55,7 @@ var (
 	pipelineNarration       bool   // when true, single-pass LLM rewrites story as narrator voice; all speaker: ""
 	pipelineForceReplan     bool   // xAI-native: ignore matching manifest and call planner again
 	pipelineForceRegenerate bool   // xAI-native: regenerate xAI shot videos even when cache is valid
+	pipelineDef             string // pipeline_defs/*.yaml preset to apply before CLI validation
 )
 
 var pipelineCmd = &cobra.Command{
@@ -74,6 +76,9 @@ func runPipeline(cmd *cobra.Command, args []string) error {
 	inputData, err := io.ReadAll(os.Stdin)
 	if err != nil {
 		return stageError("pipeline", "stdin_read_error", fmt.Sprintf("reading stdin: %v", err))
+	}
+	if err := applyPipelineDef(cmd); err != nil {
+		return stageError("pipeline", "pipeline_def_error", err.Error())
 	}
 
 	videoBackend := resolveVideoBackend()
@@ -616,7 +621,43 @@ func init() {
 		"xAI-native only: ignore matching xai_manifest.json and call xAI planning again")
 	pipelineCmd.Flags().BoolVar(&pipelineForceRegenerate, "force-regenerate", false,
 		"xAI-native only: regenerate xAI shot videos even when cached shots are valid")
+	pipelineCmd.Flags().StringVar(&pipelineDef, "pipeline-def", "",
+		"pipeline definition name or path from pipeline_defs/*.yaml; CLI flags override manifest defaults")
 	rootCmd.AddCommand(pipelineCmd)
+}
+
+func applyPipelineDef(cmd *cobra.Command) error {
+	if strings.TrimSpace(pipelineDef) == "" {
+		return nil
+	}
+	path, err := pipelinedef.Resolve(pipelineDef)
+	if err != nil {
+		return err
+	}
+	manifest, err := pipelinedef.Load(path)
+	if err != nil {
+		return err
+	}
+	defaults := manifest.Defaults
+	if defaults.VideoBackend != "" && !cmd.Flags().Changed("video-backend") {
+		pipelineVideoBackend = defaults.VideoBackend
+	}
+	if defaults.Format != "" && !cmd.Flags().Changed("format") {
+		pipelineFormat = defaults.Format
+	}
+	if defaults.Language != "" && !cmd.Flags().Changed("language") {
+		pipelineLanguage = defaults.Language
+	}
+	if defaults.Panels > 0 && !cmd.Flags().Changed("panels") {
+		pipelineTargetPanels = defaults.Panels
+	}
+	if defaults.Episodes > 0 && !cmd.Flags().Changed("episodes") {
+		pipelineEpisodes = defaults.Episodes
+	}
+	if defaults.BatchConcurrency > 0 && !cmd.Flags().Changed("batch-concurrency") {
+		pipelineBatchConc = defaults.BatchConcurrency
+	}
+	return nil
 }
 
 // resolveVideoBackend returns the effective video backend: CLI flag > config > "xai_oauth".

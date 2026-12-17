@@ -1,0 +1,96 @@
+{
+  "items": [
+    {
+      "id": "cleanup-001",
+      "candidate_path": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memory-ark-bloodline-jianghu-static-v1",
+      "reason": "Legacy MemoryArk render/audit output candidate; verify it is not referenced by publish/upload-ready before deletion.",
+      "protected_paths": [
+        "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memory-ark-phase02-v5-titlecard-audit",
+        "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memory-ark-phase02-static-v1",
+        "/Users/baochen10luo/PaultoDo/apps/unylearn/memoryArk/phase-02/publish/upload-ready/v5-titlecard-20260621"
+      ],
+      "excluded_patterns": [
+        "*i2v*",
+        "*I2V*",
+        "*image-to-video*"
+      ],
+      "current_upload_ready_batch": "/Users/baochen10luo/PaultoDo/apps/unylearn/memoryArk/phase-02/publish/upload-ready/v5-titlecard-20260621",
+      "required_before_delete": [
+        "Confirm upload succeeded for every row in upload_manifest.csv.",
+        "Confirm batch_metadata.json item_count and pass count match expected deliverables.",
+        "Run a dry-run delete list and manually inspect for any i2v path before removing files.",
+        "Do not remove source stories under phase-02/stories."
+      ],
+      "action_mode": "audit_only_no_delete"
+    },
+    {
+      "id": "cleanup-002",
+      "candidate_path": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memory-ark-static-review-batch",
+      "reason": "Legacy MemoryArk render/audit output candidate; verify it is not referenced by publish/upload-ready before deletion.",
+      "protected_paths": [
+        "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memory-ark-phase02-v5-titlecard-audit",
+        "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memory-ark-phase02-static-v1",
+        "/Users/baochen10luo/PaultoDo/apps/unylearn/memoryArk/phase-02/publish/upload-ready/v5-titlecard-20260621"
+      ],
+      "excluded_patterns": [
+        "*i2v*",
+        "*I2V*",
+        "*image-to-video*"
+      ],
+      "current_upload_ready_batch": "/Users/baochen10luo/PaultoDo/apps/unylearn/memoryArk/phase-02/publish/upload-ready/v5-titlecard-20260621",
+      "required_before_delete": [
+        "Confirm upload succeeded for every row in upload_manifest.csv.",
+        "Confirm batch_metadata.json item_count and pass count match expected deliverables.",
+        "Run a dry-run delete list and manually inspect for any i2v path before removing files.",
+        "Do not remove source stories under phase-02/stories."
+      ],
+      "action_mode": "audit_only_no_delete"
+    },
+    {
+      "id": "cleanup-003",
+      "candidate_path": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memory-ark-static-title-at-end-sample",
+      "reason": "Legacy MemoryArk render/audit output candidate; verify it is not referenced by publish/upload-ready before deletion.",
+      "protected_paths": [
+        "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memory-ark-phase02-v5-titlecard-audit",
+        "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memory-ark-phase02-static-v1",
+        "/Users/baochen10luo/PaultoDo/apps/unylearn/memoryArk/phase-02/publish/upload-ready/v5-titlecard-20260621"
+      ],
+      "excluded_patterns": [
+        "*i2v*",
+        "*I2V*",
+        "*image-to-video*"
+      ],
+      "current_upload_ready_batch": "/Users/baochen10luo/PaultoDo/apps/unylearn/memoryArk/phase-02/publish/upload-ready/v5-titlecard-20260621",
+      "required_before_delete": [
+        "Confirm upload succeeded for every row in upload_manifest.csv.",
+        "Confirm batch_metadata.json item_count and pass count match expected deliverables.",
+        "Run a dry-run delete list and manually inspect for any i2v path before removing files.",
+        "Do not remove source stories under phase-02/stories."
+      ],
+      "action_mode": "audit_only_no_delete"
+    },
+    {
+      "id": "cleanup-004",
+      "candidate_path": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memory-ark-v5-titlecard-audit",
+      "reason": "Legacy MemoryArk render/audit output candidate; verify it is not referenced by publish/upload-ready before deletion.",
+      "protected_paths": [
+        "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memory-ark-phase02-v5-titlecard-audit",
+        "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memory-ark-phase02-static-v1",
+        "/Users/baochen10luo/PaultoDo/apps/unylearn/memoryArk/phase-02/publish/upload-ready/v5-titlecard-20260621"
+      ],
+      "excluded_patterns": [
+        "*i2v*",
+        "*I2V*",
+        "*image-to-video*"
+      ],
+      "current_upload_ready_batch": "/Users/baochen10luo/PaultoDo/apps/unylearn/memoryArk/phase-02/publish/upload-ready/v5-titlecard-20260621",
+      "required_before_delete": [
+        "Confirm upload succeeded for every row in upload_manifest.csv.",
+        "Confirm batch_metadata.json item_count and pass count match expected deliverables.",
+        "Run a dry-run delete list and manually inspect for any i2v path before removing files.",
+        "Do not remove source stories under phase-02/stories."
+      ],
+      "action_mode": "audit_only_no_delete"
+    }
+  ]
+}

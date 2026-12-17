@@ -1,0 +1,11 @@
+README.md
+pyproject.toml
+bridge/__init__.py
+bridge/artifact_contract.py
+bridge/paths.py
+bridge/shand_tool.py
+openmontage_shand_bridge.egg-info/PKG-INFO
+openmontage_shand_bridge.egg-info/SOURCES.txt
+openmontage_shand_bridge.egg-info/dependency_links.txt
+openmontage_shand_bridge.egg-info/top_level.txt
+tests/test_shand_tool.py

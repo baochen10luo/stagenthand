@@ -292,8 +292,8 @@ func init() {
 	xaiVoiceProbeCmd.Flags().StringVar(&xaiVoiceIDs, "voices", "", "comma-separated xAI voice candidates")
 	xaiVoiceProbeCmd.Flags().BoolVar(&xaiVoiceRandom, "random", false, "pick one random voice from candidates")
 	xaiVoiceProbeCmd.Flags().Int64Var(&xaiVoiceSeed, "seed", 0, "random seed used with --random")
-	xaiVoiceProbeCmd.Flags().StringVar(&xaiVoiceLanguage, "language", "", "xAI TTS language override")
-	xaiVoiceProbeCmd.Flags().StringVar(&xaiVoiceCodec, "codec", "mp3", "audio codec hint (mp3 or wav)")
+	xaiVoiceProbeCmd.Flags().StringVar(&xaiVoiceLanguage, "language", "", "xAI TTS language override, e.g. auto, en, zh, ja, ko")
+	xaiVoiceProbeCmd.Flags().StringVar(&xaiVoiceCodec, "codec", "mp3", "audio codec hint (mp3, wav, pcm, mulaw, alaw)")
 	xaiVoiceProbeCmd.Flags().StringVar(&xaiVoiceOutput, "output", "", "output file when probing one voice")
 	xaiVoiceProbeCmd.Flags().StringVar(&xaiVoiceOutputDir, "output-dir", filepath.Join("outputs", "xai-voice-probe"), "output directory for multiple voices")
 

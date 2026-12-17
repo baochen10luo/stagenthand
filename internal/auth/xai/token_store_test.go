@@ -208,6 +208,98 @@ func TestFileTokenStore_LoadHermesCredentialPoolPrefersUsableCredential(t *testi
 	}
 }
 
+func TestFileTokenStore_LoadHermesCredentialPoolIgnoresUnrelatedActiveProvider(t *testing.T) {
+	t.Parallel()
+
+	dir := t.TempDir()
+	openAIAccess := jwtWithExp(time.Now().Add(time.Hour).Unix())
+	xAIAccess := jwtWithExp(time.Now().Add(2 * time.Hour).Unix())
+	path := writeAuthFile(t, dir, map[string]any{
+		"version":         1,
+		"active_provider": "openai-codex",
+		"providers": map[string]any{
+			"xai-oauth": map[string]any{
+				"discovery": map[string]any{
+					"token_endpoint": "https://auth.x.ai/oauth2/token",
+				},
+			},
+		},
+		"credential_pool": map[string]any{
+			"openai-codex": []any{
+				map[string]any{
+					"id":            "codex",
+					"auth_type":     "oauth",
+					"access_token":  openAIAccess,
+					"refresh_token": "openai-refresh-token",
+					"last_status":   "ok",
+				},
+			},
+			"xai-oauth": []any{
+				map[string]any{
+					"id":            "xai",
+					"auth_type":     "oauth",
+					"access_token":  xAIAccess,
+					"refresh_token": "xai-refresh-token",
+					"last_status":   "ok",
+				},
+			},
+		},
+	})
+
+	got, err := NewFileTokenStore(path).Load()
+	if err != nil {
+		t.Fatalf("Load() error = %v", err)
+	}
+
+	if got.AccessToken != xAIAccess {
+		t.Fatalf("AccessToken selected unrelated active provider; got %q, want xAI credential", got.AccessToken)
+	}
+	if got.RefreshToken != "xai-refresh-token" {
+		t.Fatalf("RefreshToken = %q, want xai-refresh-token", got.RefreshToken)
+	}
+	if got.CredentialID != "xai" {
+		t.Fatalf("CredentialID = %q, want xai", got.CredentialID)
+	}
+}
+
+func TestFileTokenStore_LoadHermesProvidersIgnoresUnrelatedActiveProvider(t *testing.T) {
+	t.Parallel()
+
+	dir := t.TempDir()
+	openAIAccess := jwtWithExp(time.Now().Add(time.Hour).Unix())
+	xAIAccess := jwtWithExp(time.Now().Add(2 * time.Hour).Unix())
+	path := writeAuthFile(t, dir, map[string]any{
+		"version":         1,
+		"active_provider": "openai-codex",
+		"providers": map[string]any{
+			"openai-codex": map[string]any{
+				"tokens": map[string]any{
+					"access_token":  openAIAccess,
+					"refresh_token": "openai-refresh-token",
+				},
+			},
+			"xai-oauth": map[string]any{
+				"tokens": map[string]any{
+					"access_token":  xAIAccess,
+					"refresh_token": "xai-refresh-token",
+				},
+			},
+		},
+	})
+
+	got, err := NewFileTokenStore(path).Load()
+	if err != nil {
+		t.Fatalf("Load() error = %v", err)
+	}
+
+	if got.AccessToken != xAIAccess {
+		t.Fatalf("AccessToken selected unrelated active provider; got %q, want xAI credential", got.AccessToken)
+	}
+	if got.RefreshToken != "xai-refresh-token" {
+		t.Fatalf("RefreshToken = %q, want xai-refresh-token", got.RefreshToken)
+	}
+}
+
 func TestFileTokenStore_SaveAndLoadFlatToken(t *testing.T) {
 	t.Parallel()
 

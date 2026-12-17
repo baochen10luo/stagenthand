@@ -19,8 +19,13 @@ audit capability adapter unless the user explicitly selects another provider.
 4. Generate or reuse one story voice and one story-specific BGM track.
 5. Build a HyperFrames still timeline with `build_still_timeline.js`.
 6. Open HyperFrames Studio preview and fix content before final render.
-7. Create review or production MP4 with `build_static_review_mp4.js`.
-8. Validate with ffprobe and production notes.
+7. For MemoryArk static v4/v5, render the HyperFrames timeline with
+   `npx --yes hyperframes@0.6.55 render --output ... --fps 24`, then use FFmpeg
+   only for downscaling/review encodes and ffprobe validation.
+   Do not use direct FFmpeg still-clip concat as the MemoryArk final path.
+8. Use `build_static_review_mp4.js` only for smoke tests or explicitly requested
+   FFmpeg-only drafts.
+9. Validate with ffprobe and production notes.
 
 Do not render the final MP4 before preview approval.
 
@@ -36,6 +41,12 @@ changing cover cards, MemoryArk behavior, transitions, or motion.
 ## Scripts
 
 - `scripts/run_scene_asset_packages.js`: generate/audit still assets.
+- `scripts/build_ass_from_script_tsv.js`: rebuild/audit ASS subtitles from
+  `script.tsv` without stale hard-cut subtitle files.
 - `scripts/build_still_timeline.js`: build the HyperFrames Studio preview.
+- `scripts/build_memoryark_phase01_v5_titlecard_batch.mjs`: build MemoryArk
+  phase01 still-image HyperFrames v5 title-at-end batches from storybook
+  assets, with grouped zoom/pan motion, `cmn-CN` Mandarin xAI TTS, and
+  random-sticky voice metadata.
 - `scripts/build_static_review_mp4.js`: create low-bitrate review or final
   static MP4s.

@@ -1,0 +1,202 @@
+[
+  {
+    "id": "01",
+    "folder_name": "1_陳保羅_不虛此生｜顧師母的故事",
+    "title": "不虛此生｜顧師母的故事",
+    "source_path": "/Users/baochen10luo/PaultoDo/apps/unylearn/memoryArk/phase-01/stories/1_陳保羅_不虛此生｜顧師母的故事",
+    "text_files": [
+      "aifilm/VO-01.srt",
+      "aifilm/VO-02-v2.srt",
+      "aifilm/VO-02.srt",
+      "aifilm/VO.txt",
+      "aifilm/scene.txt",
+      "storybook/article.txt"
+    ],
+    "storybook_image_count": 11,
+    "aifilm_image_count": 45,
+    "has_current_v4_output": false,
+    "recommended_action": "priority_candidate_storybook_and_aifilm_images_ready"
+  },
+  {
+    "id": "02",
+    "folder_name": "2_王桂心_一個屏東囝仔的故事：山海之間與台北的三十七年旅程",
+    "title": "一個屏東囝仔的故事：山海之間與台北的三十七年旅程",
+    "source_path": "/Users/baochen10luo/PaultoDo/apps/unylearn/memoryArk/phase-01/stories/2_王桂心_一個屏東囝仔的故事：山海之間與台北的三十七年旅程",
+    "text_files": [
+      "aifilm/article.txt",
+      "storybook/article.txt"
+    ],
+    "storybook_image_count": 11,
+    "aifilm_image_count": 11,
+    "has_current_v4_output": true,
+    "recommended_action": "already_current_v4_output:memoryark-pingtung-to-taipei; review/approve rather than rerender"
+  },
+  {
+    "id": "03",
+    "folder_name": "3_孟娟_被神找到的孩子",
+    "title": "被神找到的孩子",
+    "source_path": "/Users/baochen10luo/PaultoDo/apps/unylearn/memoryArk/phase-01/stories/3_孟娟_被神找到的孩子",
+    "text_files": [
+      "aifilm/article.txt",
+      "storybook/article.txt"
+    ],
+    "storybook_image_count": 13,
+    "aifilm_image_count": 13,
+    "has_current_v4_output": false,
+    "recommended_action": "priority_candidate_storybook_and_aifilm_images_ready"
+  },
+  {
+    "id": "04",
+    "folder_name": "4_吳慧美_我的活力人生",
+    "title": "我的活力人生",
+    "source_path": "/Users/baochen10luo/PaultoDo/apps/unylearn/memoryArk/phase-01/stories/4_吳慧美_我的活力人生",
+    "text_files": [
+      "storybook/article.txt"
+    ],
+    "storybook_image_count": 11,
+    "aifilm_image_count": 0,
+    "has_current_v4_output": false,
+    "recommended_action": "manual_confirm_no_aifilm_assets_use_storybook_only_or prepare aifilm"
+  },
+  {
+    "id": "05",
+    "folder_name": "5_連明耀_林湯玉秀女士的生命故事：愛與信心的旅程",
+    "title": "林湯玉秀女士的生命故事：愛與信心的旅程",
+    "source_path": "/Users/baochen10luo/PaultoDo/apps/unylearn/memoryArk/phase-01/stories/5_連明耀_林湯玉秀女士的生命故事：愛與信心的旅程",
+    "text_files": [
+      "aifilm/article.txt",
+      "storybook/article.txt"
+    ],
+    "storybook_image_count": 13,
+    "aifilm_image_count": 13,
+    "has_current_v4_output": false,
+    "recommended_action": "priority_candidate_storybook_and_aifilm_images_ready"
+  },
+  {
+    "id": "06",
+    "folder_name": "6_莊永新_阿嬤與金光黨",
+    "title": "阿嬤與金光黨",
+    "source_path": "/Users/baochen10luo/PaultoDo/apps/unylearn/memoryArk/phase-01/stories/6_莊永新_阿嬤與金光黨",
+    "text_files": [
+      "aifilm/article.txt",
+      "storybook/article.txt"
+    ],
+    "storybook_image_count": 13,
+    "aifilm_image_count": 13,
+    "has_current_v4_output": true,
+    "recommended_action": "already_current_v4_output:memoryark-grandma-scam; review/approve rather than rerender"
+  },
+  {
+    "id": "07",
+    "folder_name": "7_陳秀娟_秀娟的新生命",
+    "title": "秀娟的新生命",
+    "source_path": "/Users/baochen10luo/PaultoDo/apps/unylearn/memoryArk/phase-01/stories/7_陳秀娟_秀娟的新生命",
+    "text_files": [
+      "storybook/article.txt"
+    ],
+    "storybook_image_count": 11,
+    "aifilm_image_count": 0,
+    "has_current_v4_output": false,
+    "recommended_action": "manual_confirm_no_aifilm_assets_use_storybook_only_or prepare aifilm"
+  },
+  {
+    "id": "08",
+    "folder_name": "8_彭鈺婷_歲月靜好，閨蜜情深",
+    "title": "歲月靜好，閨蜜情深",
+    "source_path": "/Users/baochen10luo/PaultoDo/apps/unylearn/memoryArk/phase-01/stories/8_彭鈺婷_歲月靜好，閨蜜情深",
+    "text_files": [
+      "aifilm/article.txt",
+      "storybook/article.txt"
+    ],
+    "storybook_image_count": 11,
+    "aifilm_image_count": 11,
+    "has_current_v4_output": false,
+    "recommended_action": "priority_candidate_storybook_and_aifilm_images_ready"
+  },
+  {
+    "id": "09",
+    "folder_name": "9_曾月滿_豐盛的生命旅程",
+    "title": "豐盛的生命旅程",
+    "source_path": "/Users/baochen10luo/PaultoDo/apps/unylearn/memoryArk/phase-01/stories/9_曾月滿_豐盛的生命旅程",
+    "text_files": [
+      "storybook/article.txt"
+    ],
+    "storybook_image_count": 11,
+    "aifilm_image_count": 0,
+    "has_current_v4_output": false,
+    "recommended_action": "manual_confirm_no_aifilm_assets_use_storybook_only_or prepare aifilm"
+  },
+  {
+    "id": "10",
+    "folder_name": "10_賈筱玲_城市之魂與曠野之歌：筱玲的黃石深度紀行",
+    "title": "城市之魂與曠野之歌：筱玲的黃石深度紀行",
+    "source_path": "/Users/baochen10luo/PaultoDo/apps/unylearn/memoryArk/phase-01/stories/10_賈筱玲_城市之魂與曠野之歌：筱玲的黃石深度紀行",
+    "text_files": [
+      "aifilm/article.txt",
+      "storybook/article.txt"
+    ],
+    "storybook_image_count": 11,
+    "aifilm_image_count": 11,
+    "has_current_v4_output": false,
+    "recommended_action": "priority_candidate_storybook_and_aifilm_images_ready"
+  },
+  {
+    "id": "11",
+    "folder_name": "11_銓子_戚大哥感恩妻子的故事",
+    "title": "戚大哥感恩妻子的故事",
+    "source_path": "/Users/baochen10luo/PaultoDo/apps/unylearn/memoryArk/phase-01/stories/11_銓子_戚大哥感恩妻子的故事",
+    "text_files": [
+      "storybook/artivle.txt"
+    ],
+    "storybook_image_count": 11,
+    "aifilm_image_count": 0,
+    "has_current_v4_output": false,
+    "recommended_action": "manual_confirm_no_aifilm_assets_use_storybook_only_or prepare aifilm; note_typo_artivle_txt"
+  },
+  {
+    "id": "12",
+    "folder_name": "12_謝淑如_永恆的愛與感恩",
+    "title": "永恆的愛與感恩",
+    "source_path": "/Users/baochen10luo/PaultoDo/apps/unylearn/memoryArk/phase-01/stories/12_謝淑如_永恆的愛與感恩",
+    "text_files": [
+      "aifilm/article.txt",
+      "storybook/article.txt"
+    ],
+    "storybook_image_count": 12,
+    "aifilm_image_count": 12,
+    "has_current_v4_output": false,
+    "recommended_action": "priority_candidate_storybook_and_aifilm_images_ready"
+  },
+  {
+    "id": "13",
+    "folder_name": "13_Joan_愛的密碼｜JC：Joan的故事",
+    "title": "愛的密碼｜JC：Joan的故事",
+    "source_path": "/Users/baochen10luo/PaultoDo/apps/unylearn/memoryArk/phase-01/stories/13_Joan_愛的密碼｜JC：Joan的故事",
+    "text_files": [
+      "storybook/article.txt"
+    ],
+    "storybook_image_count": 13,
+    "aifilm_image_count": 0,
+    "has_current_v4_output": true,
+    "recommended_action": "already_current_v4_output:memoryark-love-password-joan; review/approve rather than rerender"
+  },
+  {
+    "id": "14",
+    "folder_name": "14_陳保羅_鏽蝕的榮光｜尹爺爺的故事",
+    "title": "鏽蝕的榮光｜尹爺爺的故事",
+    "source_path": "/Users/baochen10luo/PaultoDo/apps/unylearn/memoryArk/phase-01/stories/14_陳保羅_鏽蝕的榮光｜尹爺爺的故事",
+    "text_files": [
+      "aifilm/VO-91s.srt",
+      "aifilm/VO-v2.srt",
+      "aifilm/VO-v3.srt",
+      "aifilm/story-script-VO-2.md",
+      "aifilm/story-script-VO.md",
+      "aifilm/story-script.md",
+      "storybook/article.txt"
+    ],
+    "storybook_image_count": 11,
+    "aifilm_image_count": 54,
+    "has_current_v4_output": false,
+    "recommended_action": "priority_candidate_storybook_and_aifilm_images_ready"
+  }
+]

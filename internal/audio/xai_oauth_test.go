@@ -147,3 +147,24 @@ func TestPickXAITTSVoiceDeterministic(t *testing.T) {
 		t.Fatalf("same seed picked different voices: %+v vs %+v", first, second)
 	}
 }
+
+func TestDefaultXAITTSVoicesIncludesCurrentBuiltIns(t *testing.T) {
+	t.Parallel()
+
+	seen := map[string]audio.XAITTSVoice{}
+	for _, voice := range audio.DefaultXAITTSVoices() {
+		seen[voice.ID] = voice
+	}
+	for _, id := range []string{"carina", "zagan", "orion", "ara", "eve", "sal"} {
+		voice, ok := seen[id]
+		if !ok {
+			t.Fatalf("DefaultXAITTSVoices missing %q", id)
+		}
+		if voice.Language != "auto" {
+			t.Fatalf("%s language = %q, want auto", id, voice.Language)
+		}
+	}
+	if len(seen) < 20 {
+		t.Fatalf("DefaultXAITTSVoices count = %d, want current built-in roster", len(seen))
+	}
+}

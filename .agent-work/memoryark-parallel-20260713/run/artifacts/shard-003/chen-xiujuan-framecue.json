@@ -1,0 +1,49 @@
+{
+  "run_id": "sharded-run-20260713T035952Z",
+  "shard_id": "shard-003",
+  "item_id": "chen-xiujuan-framecue",
+  "worker": "chen-xiujuan-framecue",
+  "status": "completed",
+  "result": {
+    "summary": "Built and validated the Phase 01 redraw still FrameCue review package from the latest 10-scene redraw manifest using the finalized 41-cue script TSV.",
+    "scene_count": 10,
+    "cue_count": 41,
+    "block_count": 4,
+    "simulated_frame_size": "720x1280",
+    "comparison_frame_size": "1080x960",
+    "subtitle_overlay_bottom": "30%",
+    "stopped_before": [
+      "TTS",
+      "image regeneration",
+      "I2V"
+    ]
+  },
+  "inputs": {
+    "manifest": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-phase01-chen-xiujuan/scene_asset_manifest_redraw_v1.json",
+    "script_tsv": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-shorts-subtitles-20260624/phase01/memoryark-phase01-chen-xiujuan/script_v5.tsv",
+    "builder": "/Users/baochen10luo/.codex/skills/framecue/scripts/build_redraw_still_review.py",
+    "viewer": "/Users/baochen10luo/.codex/skills/framecue/assets/viewer.html"
+  },
+  "evidence": {
+    "json_parse": "passed",
+    "count_validation": "10 scenes, 41 cues, 4 semantic blocks, 0 empty target blocks",
+    "timing_validation": "cue ids contiguous; each cue end is greater than start; range 0.000-159.072 seconds",
+    "visible_text_validation": "no Latin letters and no subtitle punctuation in cue or semantic-block review text",
+    "image_path_validation": "all relative and absolute scene image paths resolve to non-empty files",
+    "trace_validation": "every scene has source, redraw, and comparison paths; every cue has source, redraw, and generation prompt trace",
+    "viewer_validation": "viewer contains Cue/Block tabs, compact clickable Before/After panel, Generation Trace, semantic block fetch, overlay toggle, and redraw subtitle bottom 30%",
+    "http_validation": "index.html, review_package.json, semantic_blocks/semantic_blocks.json, and frame assets respond from the Tailscale-bound server",
+    "browser_validation": "not available because the session browser runtime exposed no browser backend; this is non-blocking because HTTP and static viewer assertions passed"
+  },
+  "changed_paths": [
+    "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-phase01-chen-xiujuan/framecue_redraw_review",
+    "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-phase01-chen-xiujuan/framecue_redraw_review_implementation_log.md",
+    "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-parallel-20260713/run/artifacts/shard-003/chen-xiujuan-framecue.json"
+  ],
+  "preview": {
+    "url": "http://100.80.225.8:4183/index.html",
+    "path": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-phase01-chen-xiujuan/framecue_redraw_review/index.html"
+  },
+  "blockers": [],
+  "next_action": "Human reviewer opens FrameCue, reviews cue and semantic-block composition against Before/After and prompt/reference trace, then exports decisions; do not start TTS, regeneration, or I2V before approval."
+}

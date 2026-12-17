@@ -1,0 +1,11 @@
+name: legacy-remotion
+version: "1.0"
+category: short_drama
+description: Legacy still-image, TTS, BGM, and Remotion rendering pipeline.
+defaults:
+  video_backend: remotion
+  format: portrait
+  language: zh-TW
+  panels: 0
+  episodes: 1
+  batch_concurrency: 2

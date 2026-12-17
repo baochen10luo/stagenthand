@@ -44,13 +44,16 @@ const expectedSkills = {
       "shand-xai-oauth-provider",
       "build_still_timeline.js",
       "build_static_review_mp4.js",
+      "build_ass_from_script_tsv.js",
       "run_scene_asset_packages.js",
       "motion_plan.tsv",
       "HyperFrames Studio preview",
+      "MemoryArk static v4/v5",
       "Do not render the final MP4 before preview approval",
     ],
     scripts: [
       "build_static_review_mp4.js",
+      "build_ass_from_script_tsv.js",
       "build_still_timeline.js",
       "run_scene_asset_packages.js",
     ],
@@ -156,5 +159,32 @@ assert.ok(
   legacyPipelineSkill.split(/\r?\n/).length <= 80,
   "aiark-pipeline compatibility wrapper should be short",
 );
+
+const coreAudioReference = fs.readFileSync(path.join(skillsDir, "shand-video-core", "references", "audio.md"), "utf8");
+assert.ok(coreAudioReference.includes("0.25-0.32"), "audio reference should define a practical BGM volume range");
+assert.ok(coreAudioReference.includes("Values around\n0.15 are usually too quiet"), "audio reference should warn about too-quiet BGM");
+assert.ok(coreAudioReference.includes("loop the music"), "audio reference should require looping BGM when the track is shorter than the render");
+assert.ok(coreAudioReference.includes("insert matching\nsilence into the narration track"), "audio reference should prevent cue pause drift");
+
+const coreSubtitleReference = fs.readFileSync(path.join(skillsDir, "shand-video-core", "references", "subtitles.md"), "utf8");
+assert.ok(coreSubtitleReference.includes("Do not add per-cue pause"), "subtitle reference should prevent cue pause drift");
+
+const coreValidationReference = fs.readFileSync(path.join(skillsDir, "shand-video-core", "references", "validation.md"), "utf8");
+assert.ok(coreValidationReference.includes("0.25 seconds"), "validation reference should cap timeline/final duration drift");
+assert.ok(coreValidationReference.includes("subtitle audit status is pass"), "validation reference should require subtitle audit pass");
+assert.ok(coreValidationReference.includes("stable review") && coreValidationReference.includes("gallery entry"), "validation reference should require stable batch review galleries");
+
+const staticProductionReference = fs.readFileSync(path.join(skillsDir, "shand-static-video", "references", "static-production.md"), "utf8");
+assert.ok(staticProductionReference.includes("opening story home/cover image"), "static production reference should require ending cover card");
+assert.ok(staticProductionReference.includes("Keep voice stopped during this card"), "static production reference should keep voice out of ending cover card");
+assert.ok(staticProductionReference.includes("--end-card-title"), "static production reference should require titled ending cover cards for v5");
+assert.ok(staticProductionReference.includes("single review folder"), "static production reference should require a consolidated review folder");
+assert.ok(staticProductionReference.includes("150-180 seconds"), "static production reference should define the MemoryArk duration target");
+assert.ok(staticProductionReference.includes("no opening title card"), "static production reference should define the accepted MemoryArk v5 final shape");
+assert.ok(staticProductionReference.includes("overwrite the same meaningful v5 final filenames"), "static production reference should keep review filenames stable");
+
+const stillTimelineScript = fs.readFileSync(path.join(skillsDir, "shand-static-video", "scripts", "build_still_timeline.js"), "utf8");
+assert.ok(stillTimelineScript.includes("--end-card-title"), "still timeline builder should support titled end cards");
+assert.ok(stillTimelineScript.includes("end-card-title"), "still timeline builder should render an end-card title overlay");
 
 console.log("skill contracts ok");

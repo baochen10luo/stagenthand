@@ -1,0 +1,188 @@
+{
+  "result_version": 1,
+  "run_id": "sharded-run-20260713T035952Z",
+  "created_at": "2026-07-13T04:26:11.737820Z",
+  "item_count": 4,
+  "missing_item_ids": [],
+  "artifacts": [
+    {
+      "artifact_version": 1,
+      "item_id": "gu-shimu",
+      "status": "completed",
+      "result": {
+        "summary": "Completed the timing-preserving narration repair and final review mix for the existing Gu Shimu redraw I2V video. The result remains at the human visual review gate.",
+        "production_status": "review_ready",
+        "approved_final": false,
+        "gate": "human_visual_review",
+        "final_review_video": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-phase01-gu-shimu/gu-shimu-v6-timed-voice-first-bgmfix-cue035-review.mp4",
+        "duration_seconds": 166.375011,
+        "final_cue_035_groq_result": "pass",
+        "subtitle_audit": "pass",
+        "music_change": "Replaced blocklisted Snowflake with prior-remediation Jamendo track 974305 Eyes Of Faith"
+      },
+      "evidence": {
+        "review_manifest": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-phase01-gu-shimu/redraw_i2v_voice_review_manifest.json",
+        "implementation_record": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-phase01-gu-shimu/redraw_i2v_voice_implementation_record.md",
+        "ffprobe": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-phase01-gu-shimu/ffprobe_bgmfix_cue035_review.json",
+        "groq_final_cue_035": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-phase01-gu-shimu/groq_revoice_final_mix/cue_035_take02_stt/cue_035_take02-groq-stt.json"
+      },
+      "notes": "No still redraw, I2V generation, upload, or publish request was made in this repair pass."
+    },
+    {
+      "artifact_version": 1,
+      "item_id": "grace-ai-spectrum",
+      "shard": "grace-ai-spectrum",
+      "status": "review_ready",
+      "completion": "paused_at_human_review_gate",
+      "approved_final": false,
+      "human_review_required": true,
+      "paid_i2v_started": false,
+      "workflow_mode": "redraw",
+      "provider": "xai-oauth",
+      "auth": "oauth",
+      "output_dir": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-grace-ai-spectrum",
+      "review_ready": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-grace-ai-spectrum/review_ready.json",
+      "completion_json": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-grace-ai-spectrum/completion.json",
+      "review_gallery": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-grace-ai-spectrum/stills_redraw_v1_contact_review_newflow_all.jpg",
+      "audit_summary": {
+        "batch001": "pass",
+        "batch002": "pass",
+        "batch003_r2": "pass",
+        "batch003_superseded": "revise"
+      },
+      "stop_reason": "No explicit human approval record for the current redraw still gallery; stop before paid I2V."
+    },
+    {
+      "run_id": "sharded-run-20260713T035952Z",
+      "shard_id": "shard-002",
+      "item_id": "jia-xiaoling",
+      "worker": "jia-xiaoling",
+      "status": "completed",
+      "result": {
+        "summary": "Audited the latest corrected 10-scene redraw set and stopped at a review-ready still gate because scene 010 still fails duplicate-person and single-scene composition requirements.",
+        "production_status": "review_ready",
+        "gate": "redraw_stills",
+        "gate_result": "revise",
+        "approved_final": false,
+        "scene_count": 10,
+        "cue_count": 46,
+        "semantic_block_count": 4,
+        "failed_scenes": [
+          10
+        ],
+        "english_text_result": "pass_no_readable_english_text",
+        "duplicate_person_result": "fail_scene_010",
+        "stopped_before": [
+          "cue TTS",
+          "Groq STT audit",
+          "voice-timed I2V planning",
+          "xAI OAuth I2V",
+          "native-audio stripping",
+          "assembly",
+          "BGM mix",
+          "burned subtitles",
+          "ffprobe final validation"
+        ]
+      },
+      "inputs": {
+        "story_dir": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-phase01-jia-xiaoling",
+        "production_manifest": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-phase01-jia-xiaoling/scene_asset_manifest_redraw_v1.json",
+        "candidate_stills": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-phase01-jia-xiaoling/stills_redraw_v1",
+        "finalized_script_tsv": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memory-ark-phase01-static-v1/memoryark-phase01-jia-xiaoling/hyperframes-final-v5-titlecard/script_v5.tsv",
+        "framecue_builder": "/Users/baochen10luo/.codex/skills/framecue/scripts/build_redraw_still_review.py",
+        "oauth_token_path": "/Users/baochen10luo/.hermes/profiles/enoch/auth.json"
+      },
+      "evidence": {
+        "xai_oauth_vision_audit": "provider=xai-oauth auth=oauth profile=Enoch model=grok-4.3 status=revise; major issue scene 010",
+        "xai_audit_artifact": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-phase01-jia-xiaoling/audit_redraw_v1_latest_20260713.json",
+        "manual_visual_audit": "Scene 010 visibly contains two near-identical Xiaoling figures and combines geyser, lodge, boardwalk, and hot springs into a composite frame.",
+        "dimension_validation": "passed; all 10 stills are 720x1280",
+        "english_text_validation": "passed; no readable English text, label, logo, or watermark found. Scene 007 OCR noise was visually confirmed as non-text terrain detail.",
+        "framecue_validation": "passed; 10 scenes, 46 punctuationless cues, 4 semantic blocks, 20 non-empty frame assets, and 4 populated scene 010 correction notes",
+        "http_validation": "passed; index.html, review_package.json, semantic_blocks/semantic_blocks.json, and frame assets respond on localhost",
+        "browser_validation": "not available because this worker session exposed no browser backend; HTTP and static viewer assertions passed",
+        "spend_guard": "No TTS or I2V request was made after the failed still gate. The only remote call was the xAI OAuth vision audit."
+      },
+      "changed_paths": [
+        "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-phase01-jia-xiaoling/audit_redraw_v1_latest_20260713.json",
+        "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-phase01-jia-xiaoling/framecue_manifest_redraw_v1_20260713.json",
+        "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-phase01-jia-xiaoling/framecue-redraw-v1-20260713",
+        "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-phase01-jia-xiaoling/still_gate_review_ready_20260713.json",
+        "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-parallel-20260713/run/artifacts/shard-002/jia-xiaoling.json"
+      ],
+      "preview": {
+        "url": "http://127.0.0.1:39083/index.html",
+        "path": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-phase01-jia-xiaoling/framecue-redraw-v1-20260713/index.html",
+        "scene_010_frame": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-phase01-jia-xiaoling/stills_redraw_v1/scene_010.jpg",
+        "gate_report": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-phase01-jia-xiaoling/still_gate_review_ready_20260713.json"
+      },
+      "blockers": [
+        {
+          "code": "scene_010_duplicate_person",
+          "severity": "major",
+          "detail": "Two near-identical Xiaoling figures appear in scene 010."
+        },
+        {
+          "code": "scene_010_composite_composition",
+          "severity": "major",
+          "detail": "Scene 010 stacks multiple prior landmarks instead of presenting one coherent full-bleed closing viewpoint."
+        },
+        {
+          "code": "human_still_approval_required",
+          "severity": "gate",
+          "detail": "A corrected scene 010 and a passing full-set audit require user approval before voice-first production can begin."
+        }
+      ],
+      "next_action": "Regenerate only scene 010 as one coherent full-bleed Yellowstone closing landscape with zero or one Xiaoling and no readable text, rerun the complete 10-scene still audit, and obtain user approval before cue TTS or I2V."
+    },
+    {
+      "run_id": "sharded-run-20260713T035952Z",
+      "shard_id": "shard-003",
+      "item_id": "chen-xiujuan-framecue",
+      "worker": "chen-xiujuan-framecue",
+      "status": "completed",
+      "result": {
+        "summary": "Built and validated the Phase 01 redraw still FrameCue review package from the latest 10-scene redraw manifest using the finalized 41-cue script TSV.",
+        "scene_count": 10,
+        "cue_count": 41,
+        "block_count": 4,
+        "simulated_frame_size": "720x1280",
+        "comparison_frame_size": "1080x960",
+        "subtitle_overlay_bottom": "30%",
+        "stopped_before": [
+          "TTS",
+          "image regeneration",
+          "I2V"
+        ]
+      },
+      "inputs": {
+        "manifest": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-phase01-chen-xiujuan/scene_asset_manifest_redraw_v1.json",
+        "script_tsv": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-shorts-subtitles-20260624/phase01/memoryark-phase01-chen-xiujuan/script_v5.tsv",
+        "builder": "/Users/baochen10luo/.codex/skills/framecue/scripts/build_redraw_still_review.py",
+        "viewer": "/Users/baochen10luo/.codex/skills/framecue/assets/viewer.html"
+      },
+      "evidence": {
+        "json_parse": "passed",
+        "count_validation": "10 scenes, 41 cues, 4 semantic blocks, 0 empty target blocks",
+        "timing_validation": "cue ids contiguous; each cue end is greater than start; range 0.000-159.072 seconds",
+        "visible_text_validation": "no Latin letters and no subtitle punctuation in cue or semantic-block review text",
+        "image_path_validation": "all relative and absolute scene image paths resolve to non-empty files",
+        "trace_validation": "every scene has source, redraw, and comparison paths; every cue has source, redraw, and generation prompt trace",
+        "viewer_validation": "viewer contains Cue/Block tabs, compact clickable Before/After panel, Generation Trace, semantic block fetch, overlay toggle, and redraw subtitle bottom 30%",
+        "http_validation": "index.html, review_package.json, semantic_blocks/semantic_blocks.json, and frame assets respond from the Tailscale-bound server",
+        "browser_validation": "not available because the session browser runtime exposed no browser backend; this is non-blocking because HTTP and static viewer assertions passed"
+      },
+      "changed_paths": [
+        "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-phase01-chen-xiujuan/framecue_redraw_review",
+        "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-phase01-chen-xiujuan/framecue_redraw_review_implementation_log.md",
+        "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-parallel-20260713/run/artifacts/shard-003/chen-xiujuan-framecue.json"
+      ],
+      "preview": {
+        "url": "http://100.80.225.8:4183/index.html",
+        "path": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-phase01-chen-xiujuan/framecue_redraw_review/index.html"
+      },
+      "blockers": [],
+      "next_action": "Human reviewer opens FrameCue, reviews cue and semantic-block composition against Before/After and prompt/reference trace, then exports decisions; do not start TTS, regeneration, or I2V before approval."
+    }
+  ]
+}

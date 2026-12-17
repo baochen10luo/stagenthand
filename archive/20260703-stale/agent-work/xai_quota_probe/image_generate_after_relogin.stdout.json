@@ -1,0 +1,11 @@
+{
+  "provider": "xai-oauth",
+  "mode": "generate",
+  "model": "grok-imagine-image-quality",
+  "aspect_ratio": "9:16",
+  "resolution": "1k",
+  "reference_count": 0,
+  "output": ".agent-work/xai_quota_probe/image_generate_after_relogin.png",
+  "bytes": 274270,
+  "mime_type": "image/jpeg"
+}

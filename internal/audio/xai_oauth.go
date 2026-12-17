@@ -34,8 +34,32 @@ type XAITTSVoice struct {
 // Hermes xAI TTS shape. The probe CLI verifies actual account support.
 func DefaultXAITTSVoices() []XAITTSVoice {
 	return []XAITTSVoice{
-		{ID: "eve", Language: "en", Label: "default"},
-		{ID: "ara", Language: "fr", Label: "hermes-observed"},
+		{ID: "carina", Language: "auto", Label: "soft empathetic soothing"},
+		{ID: "zagan", Language: "auto", Label: "powerful dramatic characters"},
+		{ID: "helix", Language: "auto", Label: "bold dynamic commentary"},
+		{ID: "orion", Language: "auto", Label: "rich cinematic narration"},
+		{ID: "luna", Language: "auto", Label: "gentle nurturing education"},
+		{ID: "iris", Language: "auto", Label: "friendly upbeat sales"},
+		{ID: "altair", Language: "auto", Label: "elegant premium advertising"},
+		{ID: "zenith", Language: "auto", Label: "sharp focused advertising"},
+		{ID: "perseus", Language: "auto", Label: "strong confident narration"},
+		{ID: "helios", Language: "auto", Label: "upbeat energetic assistant"},
+		{ID: "lux", Language: "auto", Label: "grounded calm narration"},
+		{ID: "kepler", Language: "auto", Label: "charismatic podcast"},
+		{ID: "rigel", Language: "auto", Label: "professional support"},
+		{ID: "cosmo", Language: "auto", Label: "bright education podcast"},
+		{ID: "celeste", Language: "auto", Label: "compassionate support"},
+		{ID: "ursa", Language: "auto", Label: "friendly warm assistant"},
+		{ID: "sirius", Language: "auto", Label: "playful characters"},
+		{ID: "lumen", Language: "auto", Label: "warm articulate education"},
+		{ID: "castor", Language: "auto", Label: "easygoing sales support"},
+		{ID: "naksh", Language: "auto", Label: "warm thoughtful support"},
+		{ID: "atlas", Language: "auto", Label: "commanding reassuring"},
+		{ID: "ara", Language: "auto", Label: "warm friendly"},
+		{ID: "eve", Language: "auto", Label: "energetic upbeat default"},
+		{ID: "leo", Language: "auto", Label: "authoritative strong"},
+		{ID: "rex", Language: "auto", Label: "confident clear"},
+		{ID: "sal", Language: "auto", Label: "smooth balanced"},
 	}
 }
 

@@ -42,7 +42,7 @@ const htmlTemplate = `<!DOCTYPE html>
     }
     .subtitle-wrap {
       position: absolute;
-      bottom: 10%;
+      bottom: 17.5%;
       width: 100%;
       text-align: center;
       pointer-events: none;

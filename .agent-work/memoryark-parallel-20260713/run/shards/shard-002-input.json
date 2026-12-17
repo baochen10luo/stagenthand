@@ -1,0 +1,19 @@
+{
+  "run_id": "sharded-run-20260713T035952Z",
+  "shard_id": "shard-002",
+  "shard_index": 2,
+  "shard_count": 4,
+  "input_path": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-parallel-20260713/run/shards/shard-002-input.json",
+  "artifact_dir": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-parallel-20260713/run/artifacts/shard-002",
+  "task": "Execute only the assigned MemoryArk story task. Read the applicable project skills before work. Preserve existing artifacts, do not revert other changes, write production outputs only inside the assigned story directory (or the explicitly named existing Gu Shimu run), and write one completion artifact to the shard artifact directory.",
+  "items": [
+    {
+      "item_id": "jia-xiaoling",
+      "data": {
+        "id": "jia-xiaoling",
+        "story_dir": "outputs/memoryark-redraw-batch-20260630/memoryark-phase01-jia-xiaoling",
+        "task": "Audit the latest corrected redraw stills, then use voice-first TTS/STT timing to complete redraw I2V, subtitles, mix, validation, and review-ready manifest."
+      }
+    }
+  ]
+}

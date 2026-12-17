@@ -1,0 +1,10 @@
+{
+  "run_id": "sharded-run-20260621T122809Z",
+  "created_at": "2026-06-21T12:28:09.772608Z",
+  "task": "Audit MemoryArk cleanup candidates for a future deletion pass. Do not delete, move, chmod, or modify any production file. For each item, inspect only enough local metadata to decide whether the candidate is likely safe to remove after upload confirmation. Any path containing i2v, I2V, image-to-video, or any path under protected_paths must be marked keep/protected. Write one JSON artifact per item with fields: recommendation keep|delete_after_confirmation|needs_human_review, evidence, risk_level, dry_run_commands, and notes. The worker may use find/ls/du/rg/stat but must not run rm or destructive commands.",
+  "source_items_path": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-phase02-cleanup-20260621/cleanup_items.json",
+  "workspace": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-phase02-cleanup-20260621/shards",
+  "item_count": 4,
+  "shard_count": 2,
+  "id_field": "id"
+}

@@ -1,0 +1,9 @@
+{
+  "slug": "memoryark-jiangzicui-childhood",
+  "item": "scene_001_part02",
+  "timeline_duration": "8.316",
+  "generation_duration": "9",
+  "input_image": "outputs/memory-ark-phase02-i2v-v1/memoryark-jiangzicui-childhood/i2v_tailframes/scene_001_part01_tail.png",
+  "output": "outputs/memory-ark-phase02-i2v-v1/memoryark-jiangzicui-childhood/i2v_v1/scene_001_part02.mp4",
+  "prompt": "Continue from this exact frame without redesign. Preserve the same character identity, clothing, setting, lighting, composition, and soft Taiwanese family-memory painterly style. Story beat: 很久以前，板橋江子翠是一片綠油油農田。 小女孩麗蓉最愛在自家廣場上奔跑玩耍。 陽光灑在曬穀場，稻穀清香瀰漫四周。 她把彩色雞毛攤開竹籃，讓太陽曬蓬鬆。 Subtle natural motion only: gentle breathing, tiny hand or eye movement when appropriate, soft light drift, small environmental motion, and very slow camera drift. No new people, no extra limbs or hands, no text, no logos, no watermark."
+}

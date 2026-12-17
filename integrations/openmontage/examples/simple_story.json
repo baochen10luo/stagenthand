@@ -1,0 +1,9 @@
+{
+  "project_id": "simple-story",
+  "title": "Simple Story",
+  "story": "A programmer discovers that an old terminal can answer one question from tomorrow.",
+  "style_prompt": "cinematic, intimate, neon desk light",
+  "target_shots": 3,
+  "format": "portrait",
+  "dry_run": true
+}

@@ -1,0 +1,17 @@
+name: xai-short-drama
+version: "0.1"
+category: generated
+description: OpenMontage-side pipeline that delegates xAI-native video generation to shand.
+stages:
+  - name: proposal
+  - name: script
+  - name: scene_plan
+  - name: generate_with_shand
+    tool: shand_xai_native
+    outputs:
+      - output_video
+      - xai_manifest
+      - render_metadata
+      - preview_frame
+  - name: review
+  - name: publish

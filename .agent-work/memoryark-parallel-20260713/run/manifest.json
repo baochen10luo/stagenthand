@@ -1,0 +1,10 @@
+{
+  "run_id": "sharded-run-20260713T035952Z",
+  "created_at": "2026-07-13T03:59:52.405897Z",
+  "task": "Execute only the assigned MemoryArk story task. Read the applicable project skills before work. Preserve existing artifacts, do not revert other changes, write production outputs only inside the assigned story directory (or the explicitly named existing Gu Shimu run), and write one completion artifact to the shard artifact directory.",
+  "source_items_path": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-parallel-20260713/items.json",
+  "workspace": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-parallel-20260713/run",
+  "item_count": 4,
+  "shard_count": 4,
+  "id_field": "id"
+}

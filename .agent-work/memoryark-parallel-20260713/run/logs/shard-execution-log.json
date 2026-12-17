@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "run_id": "sharded-run-20260713T035952Z",
+  "created_at": "2026-07-13T03:59:52.405982Z",
+  "updated_at": "2026-07-13T04:23:20.430628Z",
+  "shards": [
+    {
+      "shard_id": "shard-000",
+      "status": "completed",
+      "input_path": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-parallel-20260713/run/shards/shard-000-input.json",
+      "worker_prompt_path": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-parallel-20260713/run/worker-prompts/shard-000.md",
+      "artifact_dir": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-parallel-20260713/run/artifacts/shard-000",
+      "item_count": 1,
+      "agent_name": "Leibniz",
+      "model_name": "inherited",
+      "started_at": "2026-07-13T04:01:03.843465Z",
+      "completed_at": "2026-07-13T04:23:20.430409Z",
+      "retry_count": 0,
+      "repair_count": 0,
+      "notes": "Parent completed final cue_035 audio repair, Groq audit, review manifest, and implementation record after worker shutdown."
+    },
+    {
+      "shard_id": "shard-001",
+      "status": "completed",
+      "input_path": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-parallel-20260713/run/shards/shard-001-input.json",
+      "worker_prompt_path": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-parallel-20260713/run/worker-prompts/shard-001.md",
+      "artifact_dir": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-parallel-20260713/run/artifacts/shard-001",
+      "item_count": 1,
+      "agent_name": "Zeno",
+      "model_name": "gpt-5.6-luna",
+      "started_at": "2026-07-13T04:07:02.922775Z",
+      "completed_at": "2026-07-13T04:09:15.978340Z",
+      "retry_count": 0,
+      "repair_count": 0,
+      "notes": ""
+    },
+    {
+      "shard_id": "shard-002",
+      "status": "completed",
+      "input_path": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-parallel-20260713/run/shards/shard-002-input.json",
+      "worker_prompt_path": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-parallel-20260713/run/worker-prompts/shard-002.md",
+      "artifact_dir": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-parallel-20260713/run/artifacts/shard-002",
+      "item_count": 1,
+      "agent_name": "McClintock",
+      "model_name": "inherited",
+      "started_at": "2026-07-13T04:01:03.929327Z",
+      "completed_at": "2026-07-13T04:11:15.042342Z",
+      "retry_count": 0,
+      "repair_count": 0,
+      "notes": ""
+    },
+    {
+      "shard_id": "shard-003",
+      "status": "completed",
+      "input_path": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-parallel-20260713/run/shards/shard-003-input.json",
+      "worker_prompt_path": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-parallel-20260713/run/worker-prompts/shard-003.md",
+      "artifact_dir": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-parallel-20260713/run/artifacts/shard-003",
+      "item_count": 1,
+      "agent_name": "Tesla",
+      "model_name": "inherited",
+      "started_at": "2026-07-13T04:01:03.976006Z",
+      "completed_at": "2026-07-13T04:06:25.590187Z",
+      "retry_count": 0,
+      "repair_count": 0,
+      "notes": ""
+    }
+  ]
+}

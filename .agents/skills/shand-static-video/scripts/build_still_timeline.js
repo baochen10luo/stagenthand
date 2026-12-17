@@ -4,7 +4,7 @@ const path = require("path");
 const crypto = require("crypto");
 
 function usage() {
-  console.error("usage: build_still_timeline.js [--audio <file[:volume]>] [--fade <seconds>] [--final-fade <seconds>] [--motion-plan <motion_plan.tsv>] [--motion-amplitude <0..0.35>] [--motion-duration-cap <seconds>] <output-dir> <image:seconds> [<image:seconds> ...]");
+  console.error("usage: build_still_timeline.js [--audio <file[:volume[:voice|bgm]]>] [--fade <seconds>] [--final-fade <seconds>] [--motion-plan <motion_plan.tsv>] [--motion-amplitude <0..0.35>] [--motion-duration-cap <seconds>] [--end-card-title <text>] <output-dir> <image:seconds> [<image:seconds> ...]");
   process.exit(64);
 }
 
@@ -16,22 +16,38 @@ let finalFadeSeconds = 0;
 let motionPlanFile = "";
 let motionAmplitude = 0.025;
 let motionDurationCap = 0;
+let endCardTitle = "";
+
+function parseAudioSpec(spec) {
+  let file = spec;
+  let volume = 1;
+  let role = "";
+  const roles = new Set(["voice", "bgm", "bed"]);
+  let idx = file.lastIndexOf(":");
+  if (idx > 0) {
+    const maybeRole = file.slice(idx + 1);
+    if (roles.has(maybeRole)) {
+      role = maybeRole === "bed" ? "bgm" : maybeRole;
+      file = file.slice(0, idx);
+    }
+  }
+  idx = file.lastIndexOf(":");
+  if (idx > 0) {
+    const maybeVolume = Number(file.slice(idx + 1));
+    if (Number.isFinite(maybeVolume) && maybeVolume >= 0 && maybeVolume <= 1) {
+      volume = maybeVolume;
+      file = file.slice(0, idx);
+    }
+  }
+  return { file, volume, role };
+}
+
 for (let i = 0; i < args.length; i += 1) {
   const arg = args[i];
   if (arg === "--audio") {
     const spec = args[++i];
     if (!spec) usage();
-    const idx = spec.lastIndexOf(":");
-    let file = spec;
-    let volume = 1;
-    if (idx > 0) {
-      const maybeVolume = Number(spec.slice(idx + 1));
-      if (Number.isFinite(maybeVolume) && maybeVolume >= 0 && maybeVolume <= 1) {
-        file = spec.slice(0, idx);
-        volume = maybeVolume;
-      }
-    }
-    audioInputs.push({ file, volume });
+    audioInputs.push(parseAudioSpec(spec));
   } else if (arg === "--fade") {
     fadeSeconds = Number(args[++i]);
     if (!Number.isFinite(fadeSeconds) || fadeSeconds < 0) usage();
@@ -47,6 +63,9 @@ for (let i = 0; i < args.length; i += 1) {
   } else if (arg === "--motion-duration-cap") {
     motionDurationCap = Number(args[++i]);
     if (!Number.isFinite(motionDurationCap) || motionDurationCap < 0) usage();
+  } else if (arg === "--end-card-title") {
+    endCardTitle = args[++i] || "";
+    if (!endCardTitle.trim()) usage();
   } else if (arg === "--help" || arg === "-h") {
     usage();
   } else {
@@ -187,6 +206,10 @@ const scenes = items.map((item, i) => {
 const subtitles = readASSSubtitles(path.join(outputDir, "subtitles.ass")).map((subtitle, i) => {
   return `    <div id="subtitle-${i}" class="subtitle clip" data-start="${subtitle.start.toFixed(3)}" data-duration="${subtitle.duration.toFixed(3)}">${escapeHTML(subtitle.text)}</div>`;
 });
+const endCardStart = items.length > 0 ? start - items[items.length - 1].duration : 0;
+const endCardOverlay = endCardTitle
+  ? `    <div id="end-card-title" class="end-card-title clip" data-start="${endCardStart.toFixed(3)}" data-duration="${items[items.length - 1].duration.toFixed(3)}">${escapeHTML(endCardTitle.trim())}</div>`
+  : "";
 let audioTrackInputs = audioInputs.map((input, i) => {
   if (!fs.existsSync(input.file)) {
     throw new Error(`audio file not found: ${input.file}`);
@@ -196,7 +219,8 @@ let audioTrackInputs = audioInputs.map((input, i) => {
   const assetPath = path.join(audioAssetDir, assetName);
   fs.copyFileSync(input.file, assetPath);
   const rel = path.relative(hfDir, assetPath).split(path.sep).join("/");
-  return { rel: `${rel}?v=${fileHash(assetPath)}`, volume: input.volume, index: i };
+  const role = input.role || (i === 0 ? "voice" : "bgm");
+  return { rel: `${rel}?v=${fileHash(assetPath)}`, volume: input.volume, index: i, role };
 });
 
 const html = `<!DOCTYPE html>
@@ -225,7 +249,7 @@ ${subtitleFontFace}    * { box-sizing: border-box; }
       position: absolute;
       left: 48px;
       right: 48px;
-      bottom: 92px;
+      bottom: 224px;
       display: none;
       opacity: 0;
       padding: 10px 18px;
@@ -237,7 +261,27 @@ ${subtitleFontFace}    * { box-sizing: border-box; }
       font-weight: 700;
       line-height: 1.25;
       text-align: center;
+      white-space: pre-line;
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.86);
+    }
+    .end-card-title {
+      position: absolute;
+      left: 54px;
+      right: 54px;
+      top: 840px;
+      display: none;
+      opacity: 0;
+      padding: 22px 26px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, rgba(12, 16, 12, 0.18), rgba(12, 16, 12, 0.72));
+      color: white;
+      font-family: ${subtitleFontFamily};
+      font-size: 58px;
+      font-weight: 800;
+      line-height: 1.16;
+      text-align: center;
+      white-space: pre-line;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.92);
     }
   </style>
 </head>
@@ -245,7 +289,12 @@ ${subtitleFontFace}    * { box-sizing: border-box; }
   <div id="static-story" data-composition-id="static-story" data-start="0" data-width="720" data-height="1280" data-duration="${start.toFixed(3)}">
 ${scenes.join("\n")}
 ${subtitles.join("\n")}
-${audioTrackInputs.map((input) => `    <audio id="audio-${input.index}" class="preview-audio clip" src="${input.rel}" data-start="0.000" data-duration="${start.toFixed(3)}" data-volume="${input.volume.toFixed(3)}" preload="auto"></audio>`).join("\n")}
+${endCardOverlay}
+${audioTrackInputs.map((input) => {
+  const shouldLoop = input.role === "bgm";
+  const loopAttr = shouldLoop ? " loop" : "";
+  return `    <audio id="audio-${input.index}" class="preview-audio clip" src="${input.rel}" data-start="0.000" data-duration="${start.toFixed(3)}" data-volume="${input.volume.toFixed(3)}" data-role="${input.role}" data-loop="${shouldLoop ? "true" : "false"}"${loopAttr} preload="auto"></audio>`;
+}).join("\n")}
     <div id="final-fade" class="fade-overlay clip" data-start="${Math.max(0, start - finalFadeSeconds).toFixed(3)}" data-duration="${finalFadeSeconds.toFixed(3)}"></div>
   </div>
   <script>
@@ -266,6 +315,7 @@ ${audioTrackInputs.map((input) => `    <audio id="audio-${input.index}" class="p
       var subtitles = Array.prototype.slice.call(document.querySelectorAll('.subtitle')).map(function (el) {
         return { el: el, start: Number(el.dataset.start), duration: Number(el.dataset.duration) };
       });
+      var endCardTitle = document.getElementById('end-card-title');
       var subtitleFadeSeconds = 0.120;
       var audios = Array.prototype.slice.call(document.querySelectorAll('.preview-audio')).map(function (el) {
         el.volume = Math.max(0, Math.min(1, Number(el.dataset.volume) || 1));
@@ -345,12 +395,24 @@ ${audioTrackInputs.map((input) => `    <audio id="audio-${input.index}" class="p
       function syncAudio(t) {
         audios.forEach(function (audio) {
           var baseVolume = Math.max(0, Math.min(1, Number(audio.el.dataset.volume) || 1));
-          audio.el.volume = baseVolume * finalFadeFactor(t);
-          if (Number.isFinite(audio.el.duration)) {
-            t = Math.max(0, Math.min(t, Math.max(0, audio.el.duration - 0.01)));
+          var role = audio.el.dataset.role || 'bgm';
+          var loop = audio.el.dataset.loop === 'true';
+          audio.el.volume = baseVolume * (role === 'voice' ? 1 : finalFadeFactor(t));
+          var target = t;
+          if (Number.isFinite(audio.el.duration) && audio.el.duration > 0) {
+            if (role === 'voice' && t >= audio.el.duration) {
+              if (!audio.el.paused) audio.el.pause();
+              audio.el.currentTime = Math.max(0, audio.el.duration - 0.01);
+              return;
+            }
+            if (loop && audio.el.duration > 0.05) {
+              target = t % audio.el.duration;
+            } else {
+              target = Math.max(0, Math.min(t, Math.max(0, audio.el.duration - 0.01)));
+            }
           }
-          if (Math.abs(audio.el.currentTime - t) > 0.08) {
-            audio.el.currentTime = t;
+          if (Math.abs(audio.el.currentTime - target) > 0.08) {
+            audio.el.currentTime = target;
           }
           if (playing && audio.el.paused) {
             audio.el.play().catch(function () {});
@@ -386,6 +448,18 @@ ${audioTrackInputs.map((input) => `    <audio id="audio-${input.index}" class="p
           subtitle.el.style.display = active ? 'block' : 'none';
           subtitle.el.style.opacity = active ? String(subtitleOpacity(subtitle, t)) : '0';
         });
+        if (endCardTitle) {
+          var titleStart = Number(endCardTitle.dataset.start) || 0;
+          var titleDuration = Number(endCardTitle.dataset.duration) || 0;
+          var titleLocal = t - titleStart;
+          var titleActive = titleLocal >= 0 && titleLocal < titleDuration;
+          var titleFade = Math.min(0.28, titleDuration / 3);
+          var titleOpacity = titleActive
+            ? Math.min(1, titleFade > 0 ? titleLocal / titleFade : 1, titleFade > 0 ? (titleDuration - titleLocal) / titleFade : 1)
+            : 0;
+          endCardTitle.style.display = titleActive ? 'block' : 'none';
+          endCardTitle.style.opacity = String(Math.max(0, titleOpacity));
+        }
         if (finalFade) {
           var fadeStart = Math.max(0, totalDuration - finalFadeSeconds);
           var fadeActive = finalFadeSeconds > 0 && t >= fadeStart;
@@ -433,6 +507,7 @@ console.log(JSON.stringify({
   scenes: items.length,
   subtitles: subtitles.length,
   audio_tracks: audioInputs.length,
+  end_card_title: endCardTitle.trim() || null,
   fade_seconds: Number(fadeSeconds.toFixed(3)),
   final_fade_seconds: Number(finalFadeSeconds.toFixed(3)),
 }));

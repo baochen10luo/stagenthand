@@ -1,0 +1,34 @@
+[
+  {
+    "item_id": "gu-shimu",
+    "data": {
+      "id": "gu-shimu",
+      "story_dir": "outputs/memoryark-redraw-batch-20260630/memoryark-phase01-gu-shimu",
+      "task": "Audit and finish the existing Gu Shimu redraw I2V using the current voice-first pipeline; reuse approved existing v6 artifacts when valid and create a stable approved manifest only after validation."
+    }
+  },
+  {
+    "item_id": "grace-ai-spectrum",
+    "data": {
+      "id": "grace-ai-spectrum",
+      "story_dir": "outputs/memoryark-redraw-batch-20260630/memoryark-grace-ai-spectrum",
+      "task": "Continue Grace AI Spectrum from approved redraw stills using voice-first TTS/STT timing, then complete I2V, subtitles, mix, validation, and review-ready manifest."
+    }
+  },
+  {
+    "item_id": "jia-xiaoling",
+    "data": {
+      "id": "jia-xiaoling",
+      "story_dir": "outputs/memoryark-redraw-batch-20260630/memoryark-phase01-jia-xiaoling",
+      "task": "Audit the latest corrected redraw stills, then use voice-first TTS/STT timing to complete redraw I2V, subtitles, mix, validation, and review-ready manifest."
+    }
+  },
+  {
+    "item_id": "chen-xiujuan-framecue",
+    "data": {
+      "id": "chen-xiujuan-framecue",
+      "story_dir": "outputs/memoryark-redraw-batch-20260630/memoryark-phase01-chen-xiujuan",
+      "task": "Build and validate a Phase 01 FrameCue redraw still review package with subtitle overlay and generation/reference trace; stop before TTS or I2V."
+    }
+  }
+]

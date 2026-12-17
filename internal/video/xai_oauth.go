@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"math"
 	"net/http"
 	"net/url"
 	"strings"
@@ -201,11 +202,11 @@ func (c *XAIOAuthClient) GenerateVideoWithOptionsResult(ctx context.Context, ima
 	}, nil
 }
 
-func xaiDuration(durationSec float64) float64 {
+func xaiDuration(durationSec float64) int {
 	if durationSec <= 0 {
 		return defaultXAIDuration
 	}
-	return durationSec
+	return int(math.Ceil(durationSec))
 }
 
 func xaiAspectRatio(aspectRatio string) string {

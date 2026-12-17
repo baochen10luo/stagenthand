@@ -1,0 +1,33 @@
+{
+  "artifact_manifest_version": 1,
+  "run_id": "sharded-run-20260713T035952Z",
+  "created_at": "2026-07-13T04:26:11.738282Z",
+  "source_artifact_dir": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-parallel-20260713/run/artifacts",
+  "source_item_count": 4,
+  "artifact_count": 4,
+  "missing_item_ids": [],
+  "result_path": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-parallel-20260713/run/merged/result.json",
+  "result_sha256": "dad11b2cd18cf77ef13849adc40c3a61cf64f318a624638b6c3d7788566f48c4",
+  "artifacts": [
+    {
+      "item_id": "gu-shimu",
+      "artifact_path": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-parallel-20260713/run/artifacts/shard-000/gu-shimu.json",
+      "artifact_sha256": "59d9ef7c0a26a3194209b857dfbc3b7dbd93f3796d6bc646dc83e137767f5027"
+    },
+    {
+      "item_id": "grace-ai-spectrum",
+      "artifact_path": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-parallel-20260713/run/artifacts/shard-001/grace-ai-spectrum.json",
+      "artifact_sha256": "a73e909927a7bfd443b766e1ef309a048037e83c02d1fcacc38dc71f8c40035b"
+    },
+    {
+      "item_id": "jia-xiaoling",
+      "artifact_path": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-parallel-20260713/run/artifacts/shard-002/jia-xiaoling.json",
+      "artifact_sha256": "5aaa90939b86ad856c70f0b11f5bdcd2bc78e889f7866a5e16ba9acfeb9c260d"
+    },
+    {
+      "item_id": "chen-xiujuan-framecue",
+      "artifact_path": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-parallel-20260713/run/artifacts/shard-003/chen-xiujuan-framecue.json",
+      "artifact_sha256": "b816fde2d5fdbc5e2df616cb0572a32ae8ddfe37c619a321c76fa5ac9f58dc31"
+    }
+  ]
+}

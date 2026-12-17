@@ -1060,7 +1060,7 @@ function writeASS(file, segments) {
     "",
     "[V4+ Styles]",
     "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-    "Style: Default,PingFang TC,34,&H00FFFFFF,&H00FFFFFF,&H8A000000,&H99000000,0,0,0,0,100,100,0,0,1,4,1,2,34,34,72,1",
+    "Style: Default,PingFang TC,34,&H00FFFFFF,&H00FFFFFF,&H8A000000,&H99000000,0,0,0,0,100,100,0,0,1,4,1,2,34,34,224,1",
     "",
     "[Events]",
     "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",

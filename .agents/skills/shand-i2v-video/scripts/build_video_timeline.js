@@ -79,6 +79,12 @@ function escapeHTML(value) {
     .replace(/"/g, "&quot;");
 }
 
+function subtitleHTML(value) {
+  // ASS uses \\N for intentional balanced subtitle line breaks. Preserve them
+  // in the HTML review timeline instead of letting CSS create orphan glyphs.
+  return String(value).split(/\r?\n/).map(escapeHTML).join("<br>");
+}
+
 function splitGroup(file) {
   const base = path.basename(file, path.extname(file));
   const match = base.match(/^(.+)_part\d+$/);
@@ -155,7 +161,7 @@ const videos = items.map((item, i) => {
   return html;
 });
 const subtitles = readASSSubtitles(path.join(outputDir, "subtitles.ass")).map((subtitle, i) => {
-  return `    <div id="subtitle-${i}" class="subtitle clip" data-start="${subtitle.start.toFixed(3)}" data-duration="${subtitle.duration.toFixed(3)}">${escapeHTML(subtitle.text)}</div>`;
+  return `    <div id="subtitle-${i}" class="subtitle clip" data-start="${subtitle.start.toFixed(3)}" data-duration="${subtitle.duration.toFixed(3)}">${subtitleHTML(subtitle.text)}</div>`;
 });
 const audioTrackInputs = audioInputs.map((input, i) => {
   if (!fs.existsSync(input.file)) {
@@ -185,7 +191,7 @@ ${subtitleFontFace}    * { box-sizing: border-box; }
       position: absolute;
       left: 48px;
       right: 48px;
-      bottom: 92px;
+      bottom: 224px;
       display: none;
       opacity: 0;
       padding: 10px 18px;

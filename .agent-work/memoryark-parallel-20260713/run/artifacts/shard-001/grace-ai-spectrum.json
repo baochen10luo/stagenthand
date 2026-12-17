@@ -1,0 +1,24 @@
+{
+  "artifact_version": 1,
+  "item_id": "grace-ai-spectrum",
+  "shard": "grace-ai-spectrum",
+  "status": "review_ready",
+  "completion": "paused_at_human_review_gate",
+  "approved_final": false,
+  "human_review_required": true,
+  "paid_i2v_started": false,
+  "workflow_mode": "redraw",
+  "provider": "xai-oauth",
+  "auth": "oauth",
+  "output_dir": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-grace-ai-spectrum",
+  "review_ready": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-grace-ai-spectrum/review_ready.json",
+  "completion_json": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-grace-ai-spectrum/completion.json",
+  "review_gallery": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-grace-ai-spectrum/stills_redraw_v1_contact_review_newflow_all.jpg",
+  "audit_summary": {
+    "batch001": "pass",
+    "batch002": "pass",
+    "batch003_r2": "pass",
+    "batch003_superseded": "revise"
+  },
+  "stop_reason": "No explicit human approval record for the current redraw still gallery; stop before paid I2V."
+}

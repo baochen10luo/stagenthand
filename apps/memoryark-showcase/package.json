@@ -1,0 +1,16 @@
+{
+  "name": "memoryark-showcase",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build:data": "node tools/build-data.mjs",
+    "build:og": "node tools/build-og-image.mjs",
+    "check": "node tools/check-data.mjs",
+    "preview": "npx --yes serve .",
+    "deploy": "npx wrangler pages deploy . --project-name memoryark-showcase"
+  },
+  "devDependencies": {
+    "wrangler": "^4.24.0"
+  }
+}

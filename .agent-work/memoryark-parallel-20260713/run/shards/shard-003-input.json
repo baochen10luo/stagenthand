@@ -1,0 +1,19 @@
+{
+  "run_id": "sharded-run-20260713T035952Z",
+  "shard_id": "shard-003",
+  "shard_index": 3,
+  "shard_count": 4,
+  "input_path": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-parallel-20260713/run/shards/shard-003-input.json",
+  "artifact_dir": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-parallel-20260713/run/artifacts/shard-003",
+  "task": "Execute only the assigned MemoryArk story task. Read the applicable project skills before work. Preserve existing artifacts, do not revert other changes, write production outputs only inside the assigned story directory (or the explicitly named existing Gu Shimu run), and write one completion artifact to the shard artifact directory.",
+  "items": [
+    {
+      "item_id": "chen-xiujuan-framecue",
+      "data": {
+        "id": "chen-xiujuan-framecue",
+        "story_dir": "outputs/memoryark-redraw-batch-20260630/memoryark-phase01-chen-xiujuan",
+        "task": "Build and validate a Phase 01 FrameCue redraw still review package with subtitle overlay and generation/reference trace; stop before TTS or I2V."
+      }
+    }
+  ]
+}

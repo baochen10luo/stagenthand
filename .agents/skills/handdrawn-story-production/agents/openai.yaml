@@ -1,0 +1,4 @@
+interface:
+  display_name: "手繪故事製作"
+  short_description: "把中文故事轉成可接現有 renderer 的手繪動畫分鏡與素材"
+  default_prompt: "使用 $handdrawn-story-production，把中文故事整理成 beats、storyboard contract 與可接現有 renderer 的手繪動畫素材。"

@@ -1,0 +1,16 @@
+{
+  "provider": "xai-oauth",
+  "text_len": 10,
+  "random": false,
+  "seed": 1782107458479102000,
+  "results": [
+    {
+      "voice_id": "eve",
+      "language": "en",
+      "codec": "mp3",
+      "output": ".agent-work/xai_quota_probe/voice_tts.mp3",
+      "bytes": 20352,
+      "status": "ok"
+    }
+  ]
+}

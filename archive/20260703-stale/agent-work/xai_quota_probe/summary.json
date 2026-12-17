@@ -1,0 +1,35 @@
+{
+  "updated_at": "2026-06-22T05:51:00.940Z",
+  "results": [
+    {
+      "name": "voice_tts",
+      "code": 0,
+      "output": ".agent-work/xai_quota_probe/voice_tts.mp3",
+      "output_exists": true,
+      "stdout": ".agent-work/xai_quota_probe/voice_tts.stdout.json",
+      "stderr": ".agent-work/xai_quota_probe/voice_tts.stderr.log",
+      "stderr_excerpt": "",
+      "stdout_excerpt": "{\n  \"provider\": \"xai-oauth\",\n  \"text_len\": 10,\n  \"random\": false,\n  \"seed\": 1782107458479102000,\n  \"results\": [\n    {\n      \"voice_id\": \"eve\",\n      \"language\": \"en\",\n      \"codec\": \"mp3\",\n      \"output\": \".agent-work/xai_quota_probe/voice_tts.mp3\",\n      \"bytes\": 20352,\n      \"status\": \"ok\"\n    }\n  ]\n}\n"
+    },
+    {
+      "name": "image_generate",
+      "code": 1,
+      "output": ".agent-work/xai_quota_probe/image_generate.png",
+      "output_exists": false,
+      "stdout": ".agent-work/xai_quota_probe/image_generate.stdout.json",
+      "stderr": ".agent-work/xai_quota_probe/image_generate.stderr.log",
+      "stderr_excerpt": "{\"error\":\"xai image request failed with HTTP 403: {\\\"code\\\":\\\"personal-team-blocked:spending-limit\\\",\\\"error\\\":\\\"You have run out of credits or need a Grok subscription. Add credits at https://grok.com/?_s=usage or upgrade at https://grok.com/supergrok.\\\"}\",\"code\":\"runtime_error\",\"command\":\"./shand\"}\n",
+      "stdout_excerpt": ""
+    },
+    {
+      "name": "video_i2v",
+      "code": 1,
+      "output": "outputs/memory-ark-phase02-i2v-v1/memoryark-jiangzicui-childhood/i2v_v1/scene_001_part02.mp4",
+      "output_exists": false,
+      "stdout": ".agent-work/xai_quota_probe/video_i2v.stdout.json",
+      "stderr": ".agent-work/xai_quota_probe/video_i2v.stderr.log",
+      "stderr_excerpt": "{\"error\":\"xai oauth video request failed with HTTP 403: {\\\"code\\\":\\\"personal-team-blocked:spending-limit\\\",\\\"error\\\":\\\"You have run out of credits or need a Grok subscription. Add credits at https://grok.com/?_s=usage or upgrade at https://grok.com/supergrok.\\\"}\",\"code\":\"runtime_error\",\"command\":\"./shand\"}\n",
+      "stdout_excerpt": ""
+    }
+  ]
+}

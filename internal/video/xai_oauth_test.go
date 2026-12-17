@@ -1119,8 +1119,8 @@ func TestXAIOAuthClient_GenerateVideoWithOptions_UsesRequestedGenerationOptions(
 		t.Fatalf("GenerateVideoWithOptions() error = %v", err)
 	}
 
-	if captured["duration"] != 6.5 {
-		t.Fatalf("duration = %#v, want 6.5", captured["duration"])
+	if captured["duration"] != float64(7) {
+		t.Fatalf("duration = %#v, want 7", captured["duration"])
 	}
 	if captured["aspect_ratio"] != "16:9" {
 		t.Fatalf("aspect_ratio = %#v, want 16:9", captured["aspect_ratio"])

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="記憶方舟 AI 生命光影影片展示，收錄生命故事、信仰見證與人物回憶。"
+    />
+    <meta property="og:title" content="記憶方舟 AI 生命光影" />
+    <meta
+      property="og:description"
+      content="透過 AI 影像與旁白，保存每一段值得被聽見的生命故事。"
+    />
+    <meta property="og:image" content="https://memoryark-showcase.pages.dev/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://memoryark-showcase.pages.dev/og-image.jpg" />
+    <title>記憶方舟 AI 生命光影</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&family=Noto+Serif+TC:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="記憶方舟首頁">
+        <span class="brand-mark">光</span>
+        <span>
+          <strong>生命光影印象台</strong>
+          <small>全齡共學校</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="主要導覽">
+        <a href="#intro">介紹</a>
+        <a href="#videos">影片</a>
+        <a href="#share">分享故事</a>
+        <a href="https://www.youtube.com/@life-lumina" target="_blank" rel="noopener">YouTube</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">生命光影印象台</p>
+          <h1>每段生命都值得被看見</h1>
+          <p>
+            將珍貴的口述記憶轉化為紀實動畫，讓家族故事、信仰見證與人生智慧，在影像中被保存與分享。
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#videos">瀏覽影片</a>
+            <a class="button" href="#share">分享故事</a>
+          </div>
+        </div>
+        <div class="hero-mosaic" aria-label="影片故事牆">
+          <div class="mosaic-grid" id="heroMosaic"></div>
+          <div class="mosaic-caption">
+            <strong id="storyCount">0</strong>
+            <span>Stories</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="intro" id="intro">
+        <div>
+          <p class="eyebrow">Channel</p>
+          <h2>AI 技術與人文關懷的生命紀實</h2>
+        </div>
+        <div class="intro-copy">
+          <p>
+            「生命光影印象台」運用 AI 技術，結合深度訪談精神，將珍貴的口述記憶轉化為文字、圖像、音頻與紀實動畫。
+          </p>
+          <p>
+            我們希望記錄並傳承每個獨特的人生故事，打造新型態的家族記憶載體，也將生命智慧分享給更多人。
+          </p>
+        </div>
+      </section>
+
+      <section class="video-section" id="videos">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Videos</p>
+            <h2>影片集</h2>
+          </div>
+          <p id="resultCount"></p>
+        </div>
+
+        <div class="controls">
+          <label class="search-label">
+            <span>搜尋</span>
+            <input id="searchInput" type="search" placeholder="搜尋標題、人物、標籤" autocomplete="off" />
+          </label>
+          <div class="filters" id="filters" aria-label="影片分類"></div>
+        </div>
+
+        <div class="grid" id="videoGrid"></div>
+      </section>
+
+      <section class="share" id="share">
+        <p class="eyebrow">Submission</p>
+        <h2>分享您的生命故事</h2>
+        <p>
+          您的每個珍貴回憶，都值得被看見。我們誠摯邀請您分享生命故事，讓它有機會被製作成動人的紀實動畫。
+        </p>
+        <a class="button primary" href="https://forms.gle/3dXJJNbLUVaJHCf87" target="_blank" rel="noopener">
+          立即分享
+        </a>
+      </section>
+    </main>
+
+    <footer>
+      <p>加入全齡共學校，開啟您的終身學習旅程。</p>
+      <a href="https://www.youtube.com/@life-lumina" target="_blank" rel="noopener">生命光影印象台 @life-lumina</a>
+    </footer>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>

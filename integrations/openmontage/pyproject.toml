@@ -1,0 +1,9 @@
+[project]
+name = "openmontage-shand-bridge"
+version = "0.1.0"
+description = "OpenMontage adapter for the shand xAI-native CLI pipeline"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools]
+packages = ["bridge"]

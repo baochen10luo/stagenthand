@@ -1,0 +1,23 @@
+{
+  "artifact_version": 1,
+  "item_id": "gu-shimu",
+  "status": "completed",
+  "result": {
+    "summary": "Completed the timing-preserving narration repair and final review mix for the existing Gu Shimu redraw I2V video. The result remains at the human visual review gate.",
+    "production_status": "review_ready",
+    "approved_final": false,
+    "gate": "human_visual_review",
+    "final_review_video": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-phase01-gu-shimu/gu-shimu-v6-timed-voice-first-bgmfix-cue035-review.mp4",
+    "duration_seconds": 166.375011,
+    "final_cue_035_groq_result": "pass",
+    "subtitle_audit": "pass",
+    "music_change": "Replaced blocklisted Snowflake with prior-remediation Jamendo track 974305 Eyes Of Faith"
+  },
+  "evidence": {
+    "review_manifest": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-phase01-gu-shimu/redraw_i2v_voice_review_manifest.json",
+    "implementation_record": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-phase01-gu-shimu/redraw_i2v_voice_implementation_record.md",
+    "ffprobe": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-phase01-gu-shimu/ffprobe_bgmfix_cue035_review.json",
+    "groq_final_cue_035": "/Users/baochen10luo/PaultoDo/agents/stagenthand/outputs/memoryark-redraw-batch-20260630/memoryark-phase01-gu-shimu/groq_revoice_final_mix/cue_035_take02_stt/cue_035_take02-groq-stt.json"
+  },
+  "notes": "No still redraw, I2V generation, upload, or publish request was made in this repair pass."
+}

@@ -235,7 +235,7 @@ func parseCredentialPoolToken(root map[string]any) (Token, bool) {
 	}
 
 	providers := []string{}
-	if active := stringValue(root["active_provider"]); active != "" {
+	if active := stringValue(root["active_provider"]); active == "xai-oauth" || active == "xai" {
 		providers = append(providers, active)
 	}
 	providers = append(providers, "xai-oauth", "xai")
@@ -288,7 +288,7 @@ func parseHermesStyleToken(root map[string]any) (Token, bool) {
 	}
 
 	candidates := []string{}
-	if active := stringValue(root["active_provider"]); active != "" {
+	if active := stringValue(root["active_provider"]); active == "xai-oauth" || active == "xai" {
 		candidates = append(candidates, active)
 	}
 	candidates = append(candidates, "xai-oauth", "xai")

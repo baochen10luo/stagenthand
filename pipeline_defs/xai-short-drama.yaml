@@ -1,0 +1,11 @@
+name: xai-short-drama
+version: "1.0"
+category: short_drama
+description: Default xAI OAuth native short-drama pipeline.
+defaults:
+  video_backend: xai_oauth
+  format: portrait
+  language: zh-TW
+  panels: 0
+  episodes: 1
+  batch_concurrency: 2

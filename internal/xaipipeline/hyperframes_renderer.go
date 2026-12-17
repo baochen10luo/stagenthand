@@ -742,7 +742,7 @@ const hyperFramesVideoTemplate = `<!DOCTYPE html>
       position: absolute;
       left: 8%;
       right: 8%;
-      bottom: 9%;
+      bottom: 17.5%;
       color: #fff;
       font-family: Arial, sans-serif;
       font-size: 38px;

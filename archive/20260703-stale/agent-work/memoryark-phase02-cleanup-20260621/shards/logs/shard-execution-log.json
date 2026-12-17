@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "run_id": "sharded-run-20260621T122809Z",
+  "created_at": "2026-06-21T12:28:09.772707Z",
+  "updated_at": "2026-06-21T12:28:09.772710Z",
+  "shards": [
+    {
+      "shard_id": "shard-000",
+      "status": "pending",
+      "input_path": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-phase02-cleanup-20260621/shards/shards/shard-000-input.json",
+      "worker_prompt_path": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-phase02-cleanup-20260621/shards/worker-prompts/shard-000.md",
+      "artifact_dir": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-phase02-cleanup-20260621/shards/artifacts/shard-000",
+      "item_count": 2,
+      "agent_name": "",
+      "model_name": "",
+      "started_at": "",
+      "completed_at": "",
+      "retry_count": 0,
+      "repair_count": 0,
+      "notes": ""
+    },
+    {
+      "shard_id": "shard-001",
+      "status": "pending",
+      "input_path": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-phase02-cleanup-20260621/shards/shards/shard-001-input.json",
+      "worker_prompt_path": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-phase02-cleanup-20260621/shards/worker-prompts/shard-001.md",
+      "artifact_dir": "/Users/baochen10luo/PaultoDo/agents/stagenthand/.agent-work/memoryark-phase02-cleanup-20260621/shards/artifacts/shard-001",
+      "item_count": 2,
+      "agent_name": "",
+      "model_name": "",
+      "started_at": "",
+      "completed_at": "",
+      "retry_count": 0,
+      "repair_count": 0,
+      "notes": ""
+    }
+  ]
+}
